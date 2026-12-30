@@ -38,11 +38,30 @@ test('接入页的地址、配置与验证示例来自已发布的指南', () =>
   assert.deepEqual(compiler.compile(template).errors, [])
   const guide = read('docs/组件库MCP接入指南.md')
   const component = load(path, { '../../../../docs/组件库MCP接入指南.md': guide })
-  const { endpoint, prompt, methods } = component.data()
+  const { endpoint, prompt, clients } = component.data()
+  assert.deepEqual(clients.map(item => item.name), ['Codex', 'Claude Code', 'Cursor', 'Oh My Pi', 'VS Code', 'Gemini CLI', '其他客户端'])
+  assert.deepEqual(clients.map(item => item.methods.length), [2, 2, 1, 1, 2, 1, 1])
+  const { methods } = clients[0]
   assert.equal(endpoint, 'https://pmis.yuchaoqun.com/mcp')
   assert.equal(methods[0].code.split('\n')[0], 'codex mcp add pmis_components --url ' + endpoint)
   assert.equal(methods[1].code, '[mcp_servers.pmis_components]\nurl = "' + endpoint + '"')
   assert.match(prompt, /filter-view/)
+  for (const client of clients) {
+    assert.ok(client.check && client.check.length > 5)
+    for (const method of client.methods) {
+      assert.ok(method.tip && method.code.includes(endpoint), client.name)
+    }
+  }
+  const config = (i, j = 0) => JSON.parse(clients[i].methods[j].code)
+  const http = { type: 'http', url: endpoint }
+  assert.match(clients[1].methods[0].code, /claude mcp add --transport http pmis_components/)
+  assert.deepEqual(config(1, 1).mcpServers.pmis_components, http)
+  assert.deepEqual(config(2).mcpServers.pmis_components, { url: endpoint })
+  assert.deepEqual(config(3).mcpServers.pmis_components, http)
+  assert.deepEqual(config(4).mcpServers.pmis_components, { ...http, tools: ['search_components', 'get_component', 'get_standard'] })
+  assert.deepEqual(config(4, 1).servers.pmis_components, http)
+  assert.deepEqual(config(5).mcpServers.pmis_components, { httpUrl: endpoint })
+  assert.equal(clients[6].methods[0].code, endpoint)
 })
 
 function form(get) {

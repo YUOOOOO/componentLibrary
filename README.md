@@ -6,7 +6,7 @@
 
 打开 [组件库网页](https://pmis.yuchaoqun.com/) 查看示例。AI 客户端可通过 Streamable HTTP 连接 `https://pmis.yuchaoqun.com/mcp`，公开只读、免密，无需克隆组件库。
 
-[查看 MCP 接入指南](docs/组件库MCP接入指南.md) 了解 Codex 配置、工具调用示例、分页和连接排查。下方本地启动步骤仅供开发维护使用。
+[查看 MCP 接入指南](docs/组件库MCP接入指南.md) 查看 Codex、Claude Code、Cursor、Oh My Pi、VS Code、Gemini CLI 和其他客户端的配置与验证方法。下方本地启动步骤仅供开发维护使用。
 
 ## 启动
 

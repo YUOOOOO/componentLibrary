@@ -9,29 +9,149 @@
 | URL | `https://pmis.yuchaoqun.com/mcp` |
 | 鉴权 | 无，公开只读 |
 
-## 连接 Codex
+## 配置 AI Agent
 
-以下两种方式任选一种。已配置同名服务时先备份原配置，替换原来的连接段及其专用环境变量段，避免把旧 SSH 命令或令牌配置与新地址混用。保留其他服务配置。
+选择所用客户端，每个客户端只需配置一种方式。先备份原配置。已有其他服务时仅合并 pmis_components 条目，保留其余设置。同名服务从旧连接迁移时移除其原命令和专用凭据。
 
-**命令行**  在终端添加服务并检查保存的地址。
+### Codex
+
+在终端添加服务，再检查保存的地址。
 
 ```sh
 codex mcp add pmis_components --url https://pmis.yuchaoqun.com/mcp
 codex mcp get pmis_components
 ```
 
-**配置文件**  在用户目录的 `.codex/config.toml` 中配置。Windows 默认路径为 `%USERPROFILE%\.codex\config.toml`。
+编辑用户目录下的 ~/.codex/config.toml。Windows 默认路径为 %USERPROFILE%\.codex\config.toml。
 
 ```toml
 [mcp_servers.pmis_components]
 url = "https://pmis.yuchaoqun.com/mcp"
 ```
 
-保存后新建会话或重启客户端。在支持远程 MCP 的其他客户端中，直接填写上表设置。
+验证方式：新建会话，确认 pmis_components 下的三个工具可用。
+
+### Claude Code
+
+在项目根目录执行，默认仅供当前用户在该项目中使用。如需跨项目使用，在 add 后加 --scope user。
+
+```sh
+claude mcp add --transport http pmis_components https://pmis.yuchaoqun.com/mcp
+claude mcp get pmis_components
+```
+
+项目共享配置写入根目录的 .mcp.json。首次打开项目时按提示确认信任。
+
+```json
+{
+  "mcpServers": {
+    "pmis_components": {
+      "type": "http",
+      "url": "https://pmis.yuchaoqun.com/mcp"
+    }
+  }
+}
+```
+
+验证方式：在会话中输入 /mcp，检查 pmis_components 的连接状态。
+
+### Cursor
+
+在项目根目录编辑 .cursor/mcp.json，或使用 ~/.cursor/mcp.json 供本机所有项目使用。
+
+```json
+{
+  "mcpServers": {
+    "pmis_components": {
+      "url": "https://pmis.yuchaoqun.com/mcp"
+    }
+  }
+}
+```
+
+验证方式：打开 Cursor 的 MCP 设置，确认服务已启用并展开工具列表。
+
+### Oh My Pi
+
+从项目根目录启动 OMP，编辑 .omp/mcp.json。默认用户配置为 ~/.omp/agent/mcp.json。
+
+```json
+{
+  "mcpServers": {
+    "pmis_components": {
+      "type": "http",
+      "url": "https://pmis.yuchaoqun.com/mcp"
+    }
+  }
+}
+```
+
+验证方式：在会话中依次运行 /mcp reload 和 /mcp list，确认服务与工具已加载。
+
+### VS Code
+
+在命令面板运行 MCP: Add Server，选择 HTTP 并填写上方地址和服务名。也可为 Copilot 在项目根目录的 .mcp.json 合并以下配置。
+
+```json
+{
+  "mcpServers": {
+    "pmis_components": {
+      "type": "http",
+      "url": "https://pmis.yuchaoqun.com/mcp",
+      "tools": [
+        "search_components",
+        "get_component",
+        "get_standard"
+      ]
+    }
+  }
+}
+```
+
+使用编辑器管理的工作区配置时，编辑 .vscode/mcp.json。此格式使用 servers 字段，和 Copilot 的项目根配置任选其一。
+
+```json
+{
+  "servers": {
+    "pmis_components": {
+      "type": "http",
+      "url": "https://pmis.yuchaoqun.com/mcp"
+    }
+  }
+}
+```
+
+验证方式：按提示信任并启动服务，在当前会话的工具列表里查看 pmis_components。
+
+### Gemini CLI
+
+编辑 ~/.gemini/settings.json 或项目的 .gemini/settings.json。Streamable HTTP 地址填入 httpUrl。
+
+```json
+{
+  "mcpServers": {
+    "pmis_components": {
+      "httpUrl": "https://pmis.yuchaoqun.com/mcp"
+    }
+  }
+}
+```
+
+验证方式：在终端运行 gemini mcp list，核对服务与连接状态。
+
+### 其他客户端
+
+在客户端的 MCP 设置中添加远程服务，名称填 pmis_components，传输选 Streamable HTTP，鉴权选“无”。将以下地址粘贴到 URL 字段。
+
+```text
+https://pmis.yuchaoqun.com/mcp
+```
+
+验证方式：保存后重新连接，检查三个只读工具。仅支持本地 stdio 的客户端无法直接使用此地址。
 
 ## 验证连接
 
-在新会话中发送下面的请求。
+在新会话中发送下面的请求。工具是否可用与项目技能是否自动触发需要分别验证。
 
 > 请使用 pmis_components 列出所有组件，读取 filter-view 的 BasicDemo.vue，再列出共享规范并完整读取 list 模板。报告组件数量、读取的文件及分页是否结束，不修改文件。
 
@@ -59,3 +179,7 @@ url = "https://pmis.yuchaoqun.com/mcp"
 - **缺少工具或只显示两个工具**　核对服务名和完整路径，刷新工具列表，再用新会话复测 `get_standard`。仍缺失时检查工具过滤和服务发布版本。
 - **401、403 或超时**　核对是否误连旧隧道或容器内部端口。公开入口免密，不支持浏览器跨域脚本直接调用。检查网络、代理和证书后重试，不关闭证书验证。
 - **内容未更新**　目录以当前部署版本为准。维护者可查阅[服务部署说明](../mcp-server/README.md)核对发布情况。
+
+## 客户端参考
+
+[Claude Code](https://code.claude.com/docs/en/mcp) · [Cursor](https://cursor.com/docs/context/mcp) · [Oh My Pi](https://github.com/can1357/oh-my-pi/blob/main/docs/mcp-config.md) · [VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) · [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/)

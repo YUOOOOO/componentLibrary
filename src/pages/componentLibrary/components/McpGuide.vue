@@ -16,21 +16,28 @@
       <p>服务名为 <code>pmis_components</code>。其他支持远程 MCP 的客户端可直接填写上方地址，鉴权选择“无”。</p>
     </section>
     <section>
-      <h2>配置 Codex</h2>
-      <p>任选一种方式。已有同名服务时先备份原连接配置，再替换该服务及其专用环境变量设置。</p>
-      <div class="switch">
-        <button v-for="(item, i) in methods" :key="item.label" type="button"
-          :aria-pressed="i === selected" @click="selected = i">{{ item.label }}</button>
+      <h2>配置 AI Agent</h2>
+      <p>选择客户端和一种接入方式。修改前先备份，已有配置只需合并对应服务，保留其他设置。</p>
+      <div class="clients" role="group" aria-label="选择 AI Agent">
+        <button v-for="(client, i) in clients" :key="client.name" type="button"
+          :aria-pressed="i === selected" @click="selectClient(i)">{{ client.name }}</button>
       </div>
-      <p>{{ method.tip }}</p>
-      <div class="snippet">
-        <pre><code>{{ method.code }}</code></pre>
-        <button type="button" @click="copy(method.code)"><i class="el-icon-copy-document"></i> 复制{{ selected ? '配置' : '命令' }}</button>
+      <div v-if="client.methods.length > 1" class="switch" role="group" aria-label="配置方式">
+        <button v-for="(item, i) in client.methods" :key="item.label" type="button"
+          :aria-pressed="i === methodIndex" @click="methodIndex = i">{{ item.label }}</button>
+      </div>
+      <div aria-live="polite">
+        <p>{{ method.tip }}</p>
+        <div class="snippet">
+          <pre><code>{{ method.code }}</code></pre>
+          <button type="button" @click="copy(method.code)"><i class="el-icon-copy-document"></i> 复制{{ method.action }}</button>
+        </div>
+        <p class="check"><i class="el-icon-circle-check"></i> {{ client.check }}</p>
       </div>
     </section>
     <section>
       <h2>验证连接</h2>
-      <p>新建会话，发送以下消息。在调用记录里确认三个工具都返回了结果。</p>
+      <p>新建会话，发送以下消息，确认三个工具都返回了结果。项目技能的自动触发需单独验证。</p>
       <div class="snippet prompt">
         <pre>{{ prompt }}</pre>
         <button type="button" @click="copy(prompt)"><i class="el-icon-copy-document"></i> 复制提示词</button>
@@ -62,17 +69,33 @@ import guide from '../../../../docs/组件库MCP接入指南.md'
 const source = guide.replace(/\r\n/g, '\n')
 const endpoint = source.match(/^url = "([^"]+)"/m)[1]
 const prompt = source.match(/^> (.+)$/m)[1]
-const methods = [
-  { label: '命令行', tip: '在终端添加服务，并检查保存的地址。', code: source.match(/```sh\n([\s\S]+?)\n```/)[1] },
-  { label: '配置文件', tip: '编辑用户目录下的 .codex/config.toml，保留其他服务的配置。', code: source.match(/```toml\n([\s\S]+?)\n```/)[1] }
-]
+// 每个三级标题对应一个客户端，按原文顺序提取可复制的配置块。
+const section = source.split('## 配置 AI Agent\n')[1].split('\n## 验证连接')[0]
+const clients = section.split(/^### /m).slice(1).map(parseClient)
+
+// 保留各客户端的字段格式、路径和独立验证说明。
+function parseClient(block) {
+  const name = block.split('\n')[0]
+  const check = block.match(/^验证方式：(.+)$/m)[1]
+  const methods = []
+  const snippets = /^([^\n]+)\n\n```(sh|toml|json|text)\n([\s\S]+?)\n```/gm
+  let match
+  while ((match = snippets.exec(block))) {
+    const [, tip, lang, code] = match
+    const action = { sh: '命令', toml: '配置', json: '配置', text: '地址' }[lang]
+    const label = name === 'VS Code' ? ['Copilot 项目', '编辑器工作区'][methods.length]
+      : lang === 'sh' ? '命令行' : '配置文件'
+    methods.push({ label, action, tip, code })
+  }
+  return { name, check, methods }
+}
 
 export default {
   name: 'McpGuide',
   // 每次打开时默认展示命令行接入方式。
   data() {
     return {
-      endpoint, prompt, methods, selected: 0,
+      endpoint, prompt, clients, selected: 0, methodIndex: 0,
       tools: [
         { name: 'search_components', use: '按名称或分组查找组件，空查询列出完整目录。' },
         { name: 'get_component', use: '读取 index.vue 文档、BasicDemo.vue 示例或 source 主文件快照。' },
@@ -81,12 +104,21 @@ export default {
     }
   },
   computed: {
+    // 获取所选客户端的配置和检查步骤。
+    client() {
+      return this.clients[this.selected]
+    },
     // 保证复制内容和选中的配置方式一致。
     method() {
-      return this.methods[this.selected]
+      return this.client.methods[this.methodIndex]
     }
   },
   methods: {
+    // 切换客户端后从该客户端的第一种配置方式开始。
+    selectClient(index) {
+      this.selected = index
+      this.methodIndex = 0
+    },
     // 浏览器限制剪贴板时保留可手动选择的原文。
     async copy(text) {
       try {
@@ -126,7 +158,13 @@ export default {
   .address code { font-size: 15px; color: #282549; }
   .address button, .switch button[aria-pressed="true"] { background: #5545d4; color: white; border-color: #5545d4; }
   .address button:hover { background: #4634b9; }
-  .switch { margin-top: 16px; }
+  .clients { display: flex; gap: 4px 12px; flex-wrap: wrap; margin: 14px 0; border-bottom: 1px solid #e7e9f1; }
+  .clients button { border: none; background: transparent; color: #505a72; border-bottom: 3px solid transparent; padding: 7px 6px; border-radius: 0; font-weight: 600; font-size: 14px; }
+  .clients button:hover, .clients button[aria-pressed="true"] { color: #5140cd; background: #f6f5ff; }
+  .clients button[aria-pressed="true"] { border-color: #5545d4; }
+  .switch { margin-top: 14px; }
+  .check { font-size: 13px; }
+  .check i { color: #1c8161; font-size: 16px; vertical-align: middle; }
   .snippet { background: #20243a; color: #eef0ff; }
   pre { margin: 0; flex: 1 1 70%; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: inherit; }
   pre code { color: inherit; }
