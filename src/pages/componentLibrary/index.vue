@@ -60,6 +60,7 @@
 
     <main ref="content" class="component-main">
       <library-overview v-if="activeComponent === 'overview'" :catalog="navigation" @select="selectComponent" />
+      <mcp-guide v-else-if="activeComponent === 'mcp'" />
       <guide-document v-else-if="activeGuide" :key="activeGuide.id" :guide="activeGuide" />
       <template v-else-if="currentComponentDoc">
         <section v-if="activeTopic" class="selection">
@@ -81,6 +82,7 @@
 <script>
 import catalog from './catalog.js'
 import LibraryOverview from './components/LibraryOverview.vue'
+import McpGuide from './components/McpGuide.vue'
 import GuideDocument from './components/GuideDocument.vue'
 import guideIntroductions from './guide-introductions.js'
 // 每个目录提供独立入口，切换时才加载示例及其依赖。
@@ -124,7 +126,7 @@ entries.keys().forEach(path => {
 
 export default {
   name: 'ComponentLibrary',
-  components: { LibraryOverview, GuideDocument },
+  components: { LibraryOverview, GuideDocument, McpGuide },
   // 首次进入展示组件库定位及使用指南
   data() {
     return {
@@ -136,11 +138,16 @@ export default {
         'pmis-drawer-layout': '用于页签切换，保存确认由调用方实现。简单局部表单可用 KpiDrawer。GateReviewDrawer 沿用 el-drawer。',
         'vxe-custom-column-export': '用于选择导出字段，业务接入待核实。调整页面显示列请使用 TableColumn。'
       },
-      guides: guideIntroductions,
-      activeComponent: 'overview'
+      guides: [{ id: 'mcp', name: 'MCP 接入' }, ...guideIntroductions]
     }
   },
   computed: {
+    // 按网址恢复使用指南或组件，未知路径显示总览。
+    activeComponent() {
+      const id = this.$route.path.slice(1)
+      return this.guides.some(item => item.id === id) || Object.prototype.hasOwnProperty.call(componentDocs, id) ? id : 'overview'
+    },
+    // 合并入口中的不同组件共享主题导航。
     activeTopic() {
       for (const group of this.navigation) {
         const topic = group.children.find(item => item.ids && item.ids.includes(this.activeComponent))
@@ -157,19 +164,20 @@ export default {
       return componentDocs[this.activeComponent]
     }
   },
-  // 未设置当前项时回落到目录中的第一个组件
-  mounted() {
-    // 默认选中第一个组件
-    if (!this.activeComponent && this.catalog.length > 0 && this.catalog[0].children.length > 0) {
-      this.activeComponent = this.catalog[0].children[0].id
+  watch: {
+    // 浏览器前进、后退和菜单切换都重置内容滚动位置。
+    activeComponent() {
+      this.$refs.content.scrollTop = 0
+      this.menuOpen = false
     }
   },
   methods: {
-    // 切换组件
+    // 保留首页地址，并支持分享指南及组件的直接链接。
     selectComponent(componentId) {
       this.menuOpen = false
-      this.activeComponent = componentId
-      this.$refs.content.scrollTop = 0
+      const path = componentId === 'overview' ? '/' : '/' + componentId
+      if (this.$route.path !== path) this.$router.push(path)
+      else this.$refs.content.scrollTop = 0
     }
   }
 }

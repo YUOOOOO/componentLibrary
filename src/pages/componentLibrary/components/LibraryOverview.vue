@@ -4,6 +4,7 @@
     <header class="intro-header">
       <h1>组件总览</h1>
       <p>共 {{ allComponents.length }} 个组件入口，包含 {{ documentCount }} 份使用文档，选择组件查看交互示例、参数和使用方式。</p>
+      <a class="mcp-entry" href="#/mcp"><i class="el-icon-connection" aria-hidden="true"></i> MCP 接入 <span>让 AI 查组件、规范和页面模板</span><i class="el-icon-right" aria-hidden="true"></i></a>
       <div class="gallery">
         <button v-for="preview in previews" :key="preview.id" type="button" @click="$emit('select', preview.id)">
           <span class="preview" :class="preview.kind" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -98,7 +99,7 @@
       <p>Quarter 的 <code>v-model</code> 是日期范围数组；<code>change</code> 依次返回日期范围、年份和季度。以下为 Vue 2 单文件组件接法：</p>
       <pre><code>{{ usageExample }}</code></pre>
       <p>宿主 <code>src/main.js</code> 已全局注册 <code>project-dialog</code>、<code>table-column</code>、<code>cc-organization</code>；其他组件参照各自示例显式导入。全局可用并不意味着所有新场景都应使用旧组件。</p>
-      <p class="note">选型遵循当前规范：业务弹窗优先使用 <code>cc-dialog + class="project-dialog"</code>，不能因为目录中有 ProjectDialog 就继续推广旧用法；GateReviewDrawer 保留现有 el-drawer。具体规则见 <code>docs/standards/OMP-代理冲突表.md</code>。</p>
+      <p class="note">选型遵循当前规范：业务弹窗优先使用 <code>cc-dialog + class="project-dialog"</code>，不能因为目录中有 ProjectDialog 就继续推广旧用法；GateReviewDrawer 保留现有 el-drawer。通过 <a href="#/mcp">MCP</a> 读取 <code>api</code> 和 <code>selection</code>，并核对宿主项目的业务例外。</p>
     </section>
 
     <section ref="maintenance">
@@ -234,6 +235,10 @@ export default {
   h2 { font-size: 21px; margin: 0 0 14px; }
   p { margin: 10px 0; }
   section { border-top: 1px solid #e8eaf1; margin-top: 34px; padding-top: 28px; }
+  .mcp-entry { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; color: #5144cc; font-weight: 600; background: #f2f1ff; border-radius: 7px; text-decoration: none; }
+  .mcp-entry span { font-size: 13px; color: #565e77; font-weight: 400; }
+  .mcp-entry:hover { background: #eae8ff; }
+  @media (max-width: 540px) { .mcp-entry span { display: none; } }
   .stats { display: flex; gap: 8%; }
   .stats strong { font-size: 26px; margin-right: 8px; color: #5245d6; }
   .table-wrap, pre { overflow: auto; }

@@ -32,6 +32,19 @@ test('目录与全部文档、示例一一对应，模板可编译', () => {
   }
 })
 
+test('接入页的地址、配置与验证示例来自已发布的指南', () => {
+  const path = 'src/pages/componentLibrary/components/McpGuide.vue'
+  const template = compiler.parseComponent(read(path)).template.content
+  assert.deepEqual(compiler.compile(template).errors, [])
+  const guide = read('docs/组件库MCP接入指南.md')
+  const component = load(path, { '../../../../docs/组件库MCP接入指南.md': guide })
+  const { endpoint, prompt, methods } = component.data()
+  assert.equal(endpoint, 'https://pmis.yuchaoqun.com/mcp')
+  assert.equal(methods[0].code.split('\n')[0], 'codex mcp add pmis_components --url ' + endpoint)
+  assert.equal(methods[1].code, '[mcp_servers.pmis_components]\nurl = "' + endpoint + '"')
+  assert.match(prompt, /filter-view/)
+})
+
 function form(get) {
   const component = load('src/components/filter-view/components/Form.vue', {
     '@frame/utils/http.js': { get }, './FilterFieldControl.vue': {}
