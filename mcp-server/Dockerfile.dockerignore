@@ -5,3 +5,17 @@
 !src/components/**
 !src/pages/componentLibrary/catalog.js
 !src/pages/componentLibrary/entries/**
+
+!docs/product/通用规范.md
+!docs/product/设计规范.md
+!docs/组件接口.md
+!docs/组件库MCP接入指南.md
+!docs/组件维护.md
+!docs/standards/前端开发规范.md
+!docs/standards/组件选型规范.md
+!docs/standards/验证规范.md
+!docs/templates/页面模板说明.md
+!docs/templates/标准列表模板.md
+!docs/templates/表单模板.md
+!docs/templates/弹窗模板.md
+!docs/templates/抽屉模板.md

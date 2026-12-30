@@ -10,6 +10,26 @@ if (!key || key.length < 32) throw new Error('请配置至少 32 位的 MCP_TOKE
 const expected = Buffer.from('Bearer ' + key)
 const base = 'pages/componentLibrary'
 const components = new Map()
+// 只从固定清单加载规范，客户端不能传入磁盘路径
+const standards = new Map()
+for (const [id, file] of Object.entries({
+  general: 'product/通用规范.md',
+  design: 'product/设计规范.md',
+  api: '组件接口.md',
+  mcp: '组件库MCP接入指南.md',
+  maintenance: '组件维护.md',
+  frontend: 'standards/前端开发规范.md',
+  selection: 'standards/组件选型规范.md',
+  validation: 'standards/验证规范.md',
+  templates: 'templates/页面模板说明.md',
+  list: 'templates/标准列表模板.md',
+  form: 'templates/表单模板.md',
+  dialog: 'templates/弹窗模板.md',
+  drawer: 'templates/抽屉模板.md'
+})) {
+  const text = readFileSync(new URL('../docs/' + file, import.meta.url), 'utf8').replaceAll('\r\n', '\n')
+  standards.set(id, { file, text })
+}
 
 // 在启动时读取库内文件，客户端只能选择已登记的条目
 function read(path) {
@@ -40,7 +60,7 @@ function result(text, isError = false) {
 
 // 每次请求使用独立的无状态服务，避免多个客户端共享会话
 function createServer() {
-  const server = new McpServer({ name: 'pmis-components', version: '1.0.0' })
+  const server = new McpServer({ name: 'pmis-components', version: '1.1.0' })
   server.registerTool('search_components', {
     description: '按名称、分组或 ID 搜索组件，留空返回完整清单和可读文件名。',
     inputSchema: { query: z.string().max(100).default('') },
@@ -66,6 +86,19 @@ function createServer() {
     if (value === undefined || offset > value.length) return result('组件、文件或偏移无效', true)
     const end = offset + 12000
     return result(JSON.stringify({ id, file, offset, nextOffset: end < value.length ? end : null, text: value.slice(offset, end) }))
+  })
+  server.registerTool('get_standard', {
+    description: '省略 id 返回共享规范目录。含产品规范、组件接口、开发与验证约定、页面模板。用 nextOffset 续读至 null。',
+    inputSchema: { id: z.string().optional(), offset: z.number().int().nonnegative().default(0) },
+    annotations: { readOnlyHint: true }
+  },
+  // 仅按已登记的规范 ID 查询目录或分页正文
+  async ({ id, offset }) => {
+    if (id === undefined) return result(JSON.stringify([...standards].map(([key, doc]) => ({ id: key, file: doc.file }))))
+    const doc = standards.get(id)
+    if (!doc || offset > doc.text.length) return result('规范或偏移无效', true)
+    const end = offset + 6000
+    return result(JSON.stringify({ id, file: doc.file, offset, nextOffset: end < doc.text.length ? end : null, text: doc.text.slice(offset, end) }))
   })
   return server
 }

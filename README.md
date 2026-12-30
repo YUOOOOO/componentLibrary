@@ -30,7 +30,7 @@ npm run dev
 
 ## 文档维护
 
-展示的产品规范数据是迁移时的快照，原来源为 PMIS `docs/product/通用规范.md`。`guide-introductions.js` 中的 AGENTS、REVIEW、docs 路径用于介绍原项目文档位置，不是独立项目的运行时依赖。规范变更时需显式同步 `product-standard-content.js`。
+[通用规范](docs/product/通用规范.md)和[设计编号](docs/product/设计规范.md)在本仓库维护，入口见[跨项目文档](docs/README.md)。展示站里的产品规范数据是历史快照。展示站 guide-introductions.js 中的原宿主路径是历史示例。原 testing.md 对应共享 validation 和 PMIS 的开发与验证流程。当前接入一律按[文档目录](docs/README.md)与接入项目的入口核实。规范变更时需显式同步 `product-standard-content.js`。
 
 ## 离线回归
 

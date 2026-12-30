@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { randomBytes } from 'node:crypto'
@@ -21,7 +22,26 @@ test('组件库 MCP 只读访问', async t => {
   const client = new Client({ name: 'test', version: '1' })
   t.after(() => client.close())
   await client.connect(new StreamableHTTPClientTransport(url, { requestInit: { headers } }))
-  assert.equal((await client.listTools()).tools.length, 2)
+  assert.deepEqual((await client.listTools()).tools.map(t => t.name).sort(), ['get_component', 'get_standard', 'search_components'])
+  // 逐页核对真实文件，验证目录完整且未开放任意路径
+  const readDoc = async args => client.callTool({ name: 'get_standard', arguments: args })
+  const docs = JSON.parse((await readDoc({})).content[0].text)
+  assert.deepEqual(docs.map(doc => doc.id).sort(), ["api","design","dialog","drawer","form","frontend","general","list","maintenance","mcp","selection","templates","validation"])
+  for (const { id, file } of docs) {
+    let offset = 0
+    let text = ''
+    do {
+      const page = JSON.parse((await readDoc({ id, offset })).content[0].text)
+      assert.equal(page.offset, text.length)
+      text += page.text
+      offset = page.nextOffset
+      assert.ok(offset === null || offset > page.offset)
+    } while (offset !== null)
+    assert.equal(text, readFileSync(new URL('../docs/' + file, import.meta.url), 'utf8').replaceAll('\r\n', '\n'))
+  }
+  assert.equal((await readDoc({ id: 'list', offset: 999999 })).isError, true)
+  assert.equal((await readDoc({ id: '../.env' })).isError, true)
+  assert.equal((await readDoc({ id: 'general', offset: 999999 })).isError, true)
   const list = await client.callTool({ name: 'search_components', arguments: {} })
   const items = JSON.parse(list.content[0].text)
   assert.equal(items.length, 20)
