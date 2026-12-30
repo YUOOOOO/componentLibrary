@@ -2,6 +2,12 @@
 
 从 PMIS 的 `src/pages/componentLibrary` 迁出，沿用 Vue 2.7.14、Element UI 与 Vue CLI 5。可以单独复制此目录安装运行，无需 PMIS 源码、菜单或框架子模块。
 
+## 在线使用
+
+打开 [组件库网页](https://pmis.yuchaoqun.com/) 查看示例。AI 客户端可通过 Streamable HTTP 连接 `https://pmis.yuchaoqun.com/mcp`，公开只读、免密，无需克隆组件库。
+
+[查看 MCP 接入指南](docs/组件库MCP接入指南.md) 了解 Codex 配置、工具调用示例、分页和连接排查。下方本地启动步骤仅供开发维护使用。
+
 ## 启动
 
 ```bash

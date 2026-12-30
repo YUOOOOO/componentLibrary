@@ -2,12 +2,16 @@
 
 提供组件查询、按文件读取及 [get_standard 共享规范查询](../docs/README.md)。无需启动 Vue，不依赖 GitHub 运行时凭证。组件库内的 source 为示例引用的主组件快照，业务接口以 PMIS 本地代码为准。服务不允许浏览器跨域访问。
 
+## 公开接入
+
+使用 [MCP 接入指南](../docs/组件库MCP接入指南.md) 连接 `https://pmis.yuchaoqun.com/mcp`。公开入口由 HTTPS 反向代理提供，客户端免密，只能读取已公开发布的组件和规范。以下步骤供维护者部署和验证内部服务，容器仍校验令牌。代理凭据只保存在服务器，不能写入仓库或下发给客户端。
+
 ## Linux 服务器部署
 
-使用有 Docker、OpenSSL 和 Git 的 Linux 主机。以下命令从已推送的私有仓库获取代码，服务器 SSH 公钥需有只读权限。已有代码时可跳过 clone。也可从开发机上传限定文件，见下节。请在组件库根目录构建。
+使用有 Docker、OpenSSL 和 Git 的 Linux 主机。以下命令从公开仓库获取代码。已有代码时可跳过 clone。也可从开发机上传限定文件，见下节。请在组件库根目录构建。
 
 ```sh
-git clone --depth 1 git@github.com:YUOOOOO/componentLibrary.git
+git clone --depth 1 https://github.com/YUOOOOO/componentLibrary.git
 cd componentLibrary
 docker build -f mcp-server/Dockerfile -t pmis-components:local .
 ```
@@ -43,7 +47,7 @@ scp mcp-server/package.json mcp-server/package-lock.json mcp-server/server.js mc
 
 登录服务器后进入 ~/pmis-mcp-src，执行上面的 docker build 和首次运行命令。
 
-## 验证和接入
+## 验证容器内部接口
 
 服务器上先检查匿名访问是否返回 401，再检查初始化是否返回 serverInfo。以下命令在同一 shell 执行。
 
@@ -57,7 +61,9 @@ printf 'Authorization: Bearer %s\n' "$MCP_TOKEN" | curl -fsS -H @- \
 unset MCP_TOKEN
 ```
 
-在开发机保持此 SSH 隧道运行，SERVER 换为有权限的服务器别名。
+## 可选的管理员调试隧道
+
+仅在需要绕过公开入口、直接验证内部服务时使用。将 SERVER 换为有权限的服务器别名，并在开发机保持隧道运行。
 
 ```sh
 ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:18787:127.0.0.1:8787 SERVER
