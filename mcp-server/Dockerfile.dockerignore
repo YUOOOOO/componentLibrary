@@ -1,0 +1,7 @@
+**
+!mcp-server/package*.json
+!mcp-server/server.js
+!mcp-server/test.js
+!src/components/**
+!src/pages/componentLibrary/catalog.js
+!src/pages/componentLibrary/entries/**

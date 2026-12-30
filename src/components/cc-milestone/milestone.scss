@@ -1,0 +1,289 @@
+// cc-milestone 里程碑线条
+.cc-milestone-wrap {
+  clear: both;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0px 20px;
+  background-color: #fff;
+  .cc-milestone-item {
+    clear: both;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cc-milestone-item::after {
+    display: block;
+    content: "";
+    width: 100%;
+    height: 2px;
+    background-color: #EFEFEF;
+    margin-top: 20px;
+  }
+  .cc-milestone-item:last-child {
+    flex: 0 0 auto;
+    width: 0px;
+  }
+  // 里程碑扩展样式
+  .milestone-item-extend {
+    clear: both;
+  }
+  // 里程碑节点文本
+  .milestone-item-node-text {
+    clear: both;
+    top: -12px;
+    position: absolute;
+    transform: translateX(-50%);
+    height: 40px;
+    display: flex;
+    align-items: center;
+    .item-node-text {
+      clear: both;
+      font-size: 12px;
+    }
+    .node-text-html {
+      clear: both;
+    }
+    .node-text-default {
+      clear: both;
+      width: 100%;
+      min-width: 70px;
+      height: auto;
+      line-height: 14px;
+      white-space: normal;
+      text-align: center;
+      padding: 3px 2px;
+    }
+    .node-text-icon {
+      clear: both;
+    }
+    .node-text-name {
+      clear: both;
+      font-weight: 550;
+    }
+    .node-text-extend {
+      clear: both;
+    }
+  }
+  // 里程碑节点状态
+  .milestone-item-node-status {
+    clear: both;
+    top: 60px;
+    left: 0px;
+    position: absolute;
+    transform: translateX(-50%);
+    .item-node-status {
+      clear: both;
+      font-size: 12px;
+    }
+    .node-status-html {
+      clear: both;
+    }
+    .node-status-default {
+      clear: both;
+      color: #999;
+      white-space: nowrap;
+      height: 20px;
+      line-height: 20px;
+      text-align: center;
+    }
+    .node-status-icon {
+      clear: both;
+    }
+    .node-status-name {
+      clear: both;
+    }
+    .node-status-extend {
+      clear: both;
+      color: #999;
+      font-size: 12px;
+      padding-top: 6px;
+      white-space: nowrap;
+      line-height: 16px;
+    }
+  }
+  // 节点状态标识
+  .milestone-item-flag {
+    clear: both;
+    transform: translateX(5%) translateY(30%);
+    .item-flag-html {
+      clear: both;
+    }
+    .item-flag-default {
+      clear: both;
+      top: 20px;
+      position: relative;
+    }
+    .item-flag {
+      clear: both;
+    }
+    .icon-flag {
+      clear: both;
+      color: #ddd;
+      font-size: 24px;
+      transform: translateX(-15%) rotate(18deg);
+    }
+    .item-flag-extend {
+      clear: both;
+    }
+  }
+  // 节点状态线
+  .milestone-item-line {
+    clear: both;
+    width: 100%;
+    .item-line-html {
+      clear: both;
+    }
+    .item-line-default {
+      clear: both;
+    }
+    .line-solid {
+      clear: both;
+    }
+    .line-dashed {
+      clear: both;
+    }
+    .item-line-extend {
+      clear: both;
+    }
+  }
+  // 节点状态点
+  .milestone-item-point {
+    clear: both;
+    transform: translateX(-50%) translateY(60%);
+    position: relative;
+    z-index: 2;
+    .item-point-html {
+      clear: both;
+    }
+    .item-point-default {
+      clear: both;
+      top: 20px;
+      position: relative;
+      width: 6px;
+      height: 6px;
+      background: #ddd;
+      border-radius: 50%;
+      .point-solid {
+        clear: both;
+      }
+      .point-hollow {
+        clear: both;
+      }
+    }
+    .item-point-circle {
+      clear: both;
+    }
+    .item-point-extend {
+      clear: both;
+    }
+  }
+  // 里程碑虚拟节点
+  .item-virtual {
+    clear: both;
+    .virtual-start {
+      clear: both;
+    }
+    .virtual-end {
+      clear: both;
+    }
+  }
+  // 未激活节点
+  .cc-milestone-item.default {
+    clear: both;
+  }
+  // 开始节点
+  .cc-milestone-item.start {
+    clear: both;
+  }
+  // 激活节点
+  .cc-milestone-item.active {
+    .node-text-default {
+      background-color: #0C50A5;
+      color: #fff;
+      border-radius: 10px;
+    }
+    .icon-flag {
+      color: #0C50A5;
+    }
+    .milestone-item-point {
+      .item-point-default {
+        background: #0C50A5;
+      }
+    }
+    .node-status-default {
+      color: #0C50A5;
+    }
+    .node-status-extend {
+      color: #0C50A5;
+    }
+  }
+  .cc-milestone-item.active::after {
+    background-color: #0C50A5;
+  }
+  .cc-milestone-item.active-doing::after {
+    background-color: #EFEFEF;
+  }
+  .cc-milestone-item.active-finish::after {
+    background-color: #0C50A5;
+  }
+  // 异常节点
+  .cc-milestone-item.warn {
+    .node-text-default {
+      background-color: #DD5824;
+      color: #fff;
+      border-radius: 10px;
+    }
+    .icon-flag {
+      color: #DD5824;
+    }
+    .milestone-item-point {
+      .item-point-default {
+        background: #DD5824;
+      }
+    }
+    .node-status-default {
+      color: #DD5824;
+    }
+    .node-status-extend {
+      color: #DD5824;
+    }
+  }
+  // .cc-milestone-item.warn::after {
+  //   background-color: transparent;
+  // }
+  // 完成节点
+  .cc-milestone-item.finish {
+    clear: both;
+  }
+  // 结束节点
+  .cc-milestone-item.end {
+    clear: both;
+  }
+  //延期未完成节点
+  .cc-milestone-item.warning {
+    .node-text-default {
+      background-color: #fff;
+      color: #DD5824;
+      border-radius: unset;
+    }
+    .icon-flag {
+      color: #ddd;
+    }
+    .milestone-item-point {
+      .item-point-default {
+        background: #ddd;
+      }
+    }
+    .node-status-default {
+      color: #DD5824;
+    }
+    .node-status-extend {
+      color: #DD5824;
+    }
+  }
+}

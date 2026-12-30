@@ -1,0 +1,17 @@
+/**
+  * cc- 前缀开头代表样式组件库命名规范
+  * cc-main- 代表主样式组件库
+  * cc-btn- 代表按钮组件库
+  * cc-text- 代表文字组件库
+  * cc-form- 代表表单组件库
+  * cc-table- 代表表格组件库
+  * cc-dialog- 代表弹窗组件库
+  * cc-icon- 代表图标组件库
+  * cc-msg- 代表消息组件库
+  */
+@use "./cc-main.scss";
+@use "./cc-form.scss";
+@use "./cc-btn.scss";
+@use "./cc-msg.scss";
+@use "./cc-table.scss";
+@use "./cc-dialog.scss";

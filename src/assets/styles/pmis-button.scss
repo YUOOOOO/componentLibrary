@@ -1,0 +1,175 @@
+/* 对齐 D:/pmis2-1-0docs/perf-mgmt PmisButtonExample：主填充 / 次描边 / 辅助描边 / 文字 */
+.el-button.pmis-btn-primary,
+.el-button.pmis-btn-secondary,
+.el-button.pmis-btn-aux,
+.el-button.pmis-btn-text,
+.el-button.pmis-btn-danger-text {
+  transition: filter 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.el-button.pmis-btn-primary {
+  color: #fff;
+  background-color: #0c50a5;
+  border-color: #0c50a5;
+}
+
+.el-button.pmis-btn-primary:not(.is-disabled):hover,
+.el-button.pmis-btn-primary:not(.is-disabled):focus,
+.el-button.pmis-btn-primary:not(.is-disabled):active {
+  color: #fff;
+  background-color: #0c50a5;
+  border-color: #0c50a5;
+}
+
+.el-button.pmis-btn-secondary,
+.el-dropdown.pmis-btn-secondary .el-button {
+  color: #0c50a5;
+  background-color: #fff;
+  border-color: #0c50a5;
+}
+
+.el-button.pmis-btn-secondary:not(.is-disabled):hover,
+.el-button.pmis-btn-secondary:not(.is-disabled):focus,
+.el-button.pmis-btn-secondary:not(.is-disabled):active,
+.el-dropdown.pmis-btn-secondary .el-button:not(.is-disabled):hover,
+.el-dropdown.pmis-btn-secondary .el-button:not(.is-disabled):focus,
+.el-dropdown.pmis-btn-secondary .el-button:not(.is-disabled):active {
+  color: #0c50a5;
+  background-color: #fff;
+  border-color: #0c50a5;
+}
+
+.el-button.pmis-btn-aux {
+  color: #333;
+  background-color: #fff;
+  border-color: #dcdfe6;
+}
+
+.el-button.pmis-btn-aux:not(.is-disabled):hover,
+.el-button.pmis-btn-aux:not(.is-disabled):focus,
+.el-button.pmis-btn-aux:not(.is-disabled):active {
+  color: #73b8ff;
+  background-color: #fff;
+  border-color: #dcdfe6;
+}
+
+.el-button.pmis-btn-text,
+.el-button.pmis-btn-text.is-disabled,
+.el-button.pmis-btn-text.is-disabled:hover {
+  color: #0c50a5;
+  background-color: transparent !important;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.el-button.pmis-btn-danger-text,
+.el-button.pmis-btn-danger-text.is-disabled,
+.el-button.pmis-btn-danger-text.is-disabled:hover {
+  color: #d64848;
+  background-color: transparent !important;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.el-button.pmis-btn-text.is-disabled,
+.el-button.pmis-btn-danger-text.is-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* 文字按钮：无底、无阴影；hover 改字色并上浮 1px（不用 brightness/阴影，避免看起来有底） */
+.el-button.pmis-btn-text:not(.is-disabled):not(.is-loading):hover,
+.el-button.pmis-btn-text:not(.is-disabled):not(.is-loading):focus {
+  color: #73b8ff !important;
+  background-color: transparent !important;
+  border-color: transparent;
+  box-shadow: none;
+  filter: none;
+  transform: translateY(-1px);
+}
+
+.el-button.pmis-btn-danger-text:not(.is-disabled):not(.is-loading):hover,
+.el-button.pmis-btn-danger-text:not(.is-disabled):not(.is-loading):focus {
+  color: #f89c9c !important;
+  background-color: transparent !important;
+  border-color: transparent;
+  box-shadow: none;
+  filter: none;
+  transform: translateY(-1px);
+}
+
+.el-button.pmis-btn-text:not(.is-disabled):not(.is-loading):active,
+.el-button.pmis-btn-danger-text:not(.is-disabled):not(.is-loading):active {
+  transform: translateY(0);
+  box-shadow: none;
+  filter: none;
+}
+
+.el-button.pmis-btn-primary:not(.is-disabled):not(.is-loading):hover,
+.el-button.pmis-btn-secondary:not(.is-disabled):not(.is-loading):hover,
+.el-button.pmis-btn-aux:not(.is-disabled):not(.is-loading):hover {
+  opacity: 1;
+  filter: brightness(0.96);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgb(20 30 45 / 16%);
+}
+
+.el-button.pmis-btn-primary:not(.is-disabled):not(.is-loading):active,
+.el-button.pmis-btn-secondary:not(.is-disabled):not(.is-loading):active,
+.el-button.pmis-btn-aux:not(.is-disabled):not(.is-loading):active {
+  filter: brightness(1);
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* split-button：上浮/阴影挂整组，避免左右两截各自 translateY 断开 */
+.el-dropdown.pmis-btn-primary,
+.el-dropdown.pmis-btn-secondary,
+.el-dropdown.pmis-btn-aux {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.el-dropdown.pmis-btn-primary .el-button-group,
+.el-dropdown.pmis-btn-secondary .el-button-group,
+.el-dropdown.pmis-btn-aux .el-button-group {
+  display: inline-flex;
+  transition: filter 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.el-dropdown.pmis-btn-primary:hover .el-button-group,
+.el-dropdown.pmis-btn-secondary:hover .el-button-group,
+.el-dropdown.pmis-btn-aux:hover .el-button-group {
+  filter: brightness(0.96);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgb(20 30 45 / 16%);
+}
+
+.el-dropdown.pmis-btn-primary:active .el-button-group,
+.el-dropdown.pmis-btn-secondary:active .el-button-group,
+.el-dropdown.pmis-btn-aux:active .el-button-group {
+  filter: brightness(1);
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.el-dropdown.pmis-btn-primary .el-button,
+.el-dropdown.pmis-btn-secondary .el-button,
+.el-dropdown.pmis-btn-aux .el-button {
+  transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.el-dropdown.pmis-btn-primary .el-button:not(.is-disabled):not(.is-loading):hover,
+.el-dropdown.pmis-btn-secondary .el-button:not(.is-disabled):not(.is-loading):hover,
+.el-dropdown.pmis-btn-aux .el-button:not(.is-disabled):not(.is-loading):hover,
+.el-dropdown.pmis-btn-primary .el-button:not(.is-disabled):not(.is-loading):focus,
+.el-dropdown.pmis-btn-secondary .el-button:not(.is-disabled):not(.is-loading):focus,
+.el-dropdown.pmis-btn-aux .el-button:not(.is-disabled):not(.is-loading):focus,
+.el-dropdown.pmis-btn-primary .el-button:not(.is-disabled):not(.is-loading):active,
+.el-dropdown.pmis-btn-secondary .el-button:not(.is-disabled):not(.is-loading):active,
+.el-dropdown.pmis-btn-aux .el-button:not(.is-disabled):not(.is-loading):active {
+  filter: none;
+  transform: none;
+  box-shadow: none;
+}

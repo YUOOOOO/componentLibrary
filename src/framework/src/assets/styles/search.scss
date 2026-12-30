@@ -1,0 +1,415 @@
+/************************************** 编码汇总区 ****************************************/
+.app-main {
+  .user-page {
+    .user-body {
+      width: 100%;
+      position: relative;
+      /**
+       * 修复：筛选项超过 2 行时页面出现滚动条
+       * 原因：通用样式 .cc-page-table 设置了 min-height: calc(100vh - 200px)，
+       * 而 cc-integrated-page 已经按「window.innerHeight - 158 - 筛选项高度」动态计算表格高度，
+       * 两者取较大值后：筛选项 2 行时仍能放下，超过 2 行(3 行及以上)时内容总高超出可视区域，
+       * 导致页面根节点出现滚动条。
+       * 处理：CRUD 页面（cc-integrated-page 的 cc-page-table 插槽）中表格高度已由组件动态计算，
+       * 这里取消该最小高度，避免与动态高度冲突。
+       */
+      .table-part .cc-page-table {
+        min-height: auto;
+      }
+      // 查询重置
+      .search-part {
+        display: flex;
+        justify-content: space-between;
+        padding: 4px 0px 5px 7px;
+        position: relative;
+        background-color: #fff;
+        .search-page-form {
+          display: flex;
+          width: calc(100% - 420px);
+          flex-wrap: wrap;
+          /* padding: 5px 5px;*/
+          overflow: hidden;
+          .cc-page-search {
+            display: flex;
+            width: 100%;
+            flex-wrap: wrap;
+          }
+          .el-form-item {
+            width: 294px;
+            padding-right: 20px;
+            margin: 5px 0;
+            .el-form-item__label {
+              line-height: 30px;
+              padding-right: 0;
+              color: #000;
+            }
+            .el-form-item__content {
+              line-height: 30px;
+              display: flex;
+            }
+            .el-cascader {
+              line-height: 30px;
+            }
+            .el-input {
+              height: 30px;
+              line-height: 30px;
+              font-size: 14px;
+            }
+            .el-input__inner {
+              line-height: 30px;
+              height: 30px;
+              border-radius: 2px;
+            }
+            .el-input__icon {
+              line-height: 32px;
+            }
+            .el-date-editor--daterange.el-input__inner {
+              width: 100%;
+            }
+            .el-date-editor .el-range__icon {
+              height: auto;
+            }
+            .el-date-editor.el-input--suffix .el-input__inner {
+              padding-right: 20px;
+            }
+            .el-textarea__inner {
+              padding: 4px 15px;
+              font-family: sans-serif;
+              font-size: 13px;
+              border-radius: 2px;
+            }
+          }
+          .el-form-item2 {
+            width: 660px;
+          }
+          .el-form-range-item {
+            width: 464px;
+            .el-range-editor {
+              .el-range__close-icon {
+                height: auto;
+              }
+            }
+          }
+          .el-form-custom-item{
+            width: 355px;
+            .el-form-item__content .el-select .el-input{
+              width: 250px;
+            }
+          }
+          &.collapse {
+            height: 40px;
+            overflow: hidden;
+          }
+          .selectrange {
+            width: 500px;
+            .fen {
+              padding: 0px 5px;
+              color: #dcdfe6;
+            }
+          }
+        }
+        .search-page-btns {
+          width: 425px;
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          height: auto;
+          padding-right: 10px;
+          .set-column-btn {
+            margin-left: 10px;
+            padding: 7px 10px;
+          }
+        }
+      }
+    }
+  }
+  // 增删改查按钮
+  .search-page-btns {
+    .btn-group-nowrap {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      display: flex;
+      margin-top: 0px;
+      .el-button {
+        margin-top: 5px;
+        margin-bottom: 5px;
+      }
+      &.btn-group-nowraps .el-button {
+        margin-bottom: 10px;
+      }
+      .el-button--primary {
+        background-color: #0C50A5;
+        border-color: #0C50A5;
+      }
+    }
+    .collapse-btn {
+      visibility: hidden;
+      margin-top: 8px !important;
+      margin-right: 10px !important;
+      padding: 0 0;
+      min-height: auto;
+      line-height: 24px;
+      font-size: 14px;
+      &.red {
+        color: rgb(253, 46, 0);
+      }
+    }
+    .collapse-btn.el-button span {
+      display: flex;
+      align-items: center;
+      color: #000;
+      font-size: 12px;
+      font-weight: 400;
+      .collapse {
+        width: 9px;
+        margin-left: 4px;
+        transition: 0.28s;
+      }
+      .collapse.el-icon-arrow-down {
+        transform: rotate(180deg);
+      }
+    }
+  }
+  // 分页
+  .page-foot {
+    position: fixed;
+    bottom: 12px;
+    right: 10px;
+    z-index: 1000;
+    width: calc(100vw - 212px);
+    background-color: #fff;
+    display: flex;
+    justify-content: flex-end;
+  }
+  // 小屏分页
+  .page-foot-mini {
+    width: calc(100vw - 12px);
+  }
+}
+// 查询业务按钮下拉
+.search-btn-dropdown {
+  clear: both;
+}
+.search-dropdown-list {
+  clear: both;
+  .el-dropdown-menu__item {
+    padding: 0px 12px;
+    line-height: 36px;
+    font-size: 14px;
+  }
+}
+
+// 列设置
+.cc-table-column {
+  clear: both;
+  padding: 0px;
+  .el-drawer__header {
+    padding: 0px 10px;
+    margin: 0px 0px;
+    height: 45px;
+    line-height: 45px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #303133;
+    background-color: #fff;
+    border-bottom: 1px solid #d8dce5;
+    span[role="heading"] {
+      font-weight: 550;
+      font-size: 16px;
+    }
+  }
+  .el-drawer__body {
+    padding: 0px 10px;
+    overflow: hidden;
+  }
+  .el-table__header-wrapper {
+    .el-table__header {
+      th {
+        color: #666;
+        font-weight: 500;
+        font-size: 14px;
+        background: #f4f4f5;
+      }
+    }
+  }
+  .el-table__body-wrapper {
+    .el-table__body {
+      .cell {
+        padding: 0 10px;
+        font-size: 14px;
+        line-height: 18px;
+      }
+      .el-icon-sort {
+        cursor: move;
+      }
+      .el-input--mini .el-input__inner {
+        font-size: 14px;
+      }
+      .el-radio-group {
+        .el-radio {
+          margin-right: 16px;
+          .el-radio__label {
+            padding-left: 6px;
+          }
+        }
+      }
+    }
+  }
+}
+.table-column-drawer {
+  clear: both;
+  .table-column-body {
+    clear: both;
+    width: 100%;
+    height: calc(100vh - 152px);
+    overflow-y: auto;
+    margin-top: 10px;
+    .table-column-wrap {
+      width: 100%;
+      .el-table__header {
+        width: 100% !important;
+      }
+    }
+  }
+  .table-column-foot {
+    clear: both;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+  .set-table-tip {
+    margin-top: 10px;
+  }
+  .set-table {
+    width: 100%;
+    height: 100%;
+    margin-top: 10px;
+    .el-table__header {
+      width: 100%;
+    }
+    .el-table__body-wrapper {
+      .el-table__body {
+        .cell {
+          padding: 0 10px;
+        }
+      }
+    }
+    .el-table__footer-wrapper {
+      .el-table__footer {
+        .cell {
+          padding: 0 10px;
+        }
+      }
+    }
+  }
+}
+
+// 组织架构
+.cc-cascader-wrap {
+  clear: both;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  .cascader-multiple {
+    .el-input__inner {
+      height: 30px;
+      line-height: 24px;
+    }
+    .el-cascader__tags {
+      top: 0px;
+      transform: translateY(0%);
+    }
+  }
+  .cascader-multiple-change {
+    .el-input {
+      // height: auto !important;
+    }
+    .el-input__inner {
+      // height: auto !important;
+    }
+  }
+  .el-loading-mask {
+    .el-loading-spinner {
+      margin-top: -16px;
+    }
+  }
+}
+
+/*
+ * 多行文本交互 cc-multi-line
+ * 主要作用于CRUD页面筛选过滤的多行文本的操作
+ */
+.multi-line-popover {
+  clear: both;
+  .el-input__inner {
+    text-overflow: ellipsis;
+  }
+  .el-input__suffix {
+    right: 0px;
+  }
+  .suffix-icon {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px solid #DCDFE6;
+  }
+}
+.cc-multi-line[x-placement^=bottom] {
+  clear: both;
+  margin-top: 2px;
+  padding: 0px;
+}
+.multi-line-layers {
+  clear: both;
+  .head {
+    clear: both;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #e7edf6;
+    span {
+      padding-left: 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0C50A5;
+      font-style: normal;
+    }
+    i {
+      cursor: pointer;
+      color: #999;
+      font-weight: 600;
+      font-size: 14px;
+      padding-right: 16px;
+    }
+  }
+  .body {
+    clear: both;
+    min-height: 66px;
+    .textarea {
+      clear: both;
+      .el-textarea__inner {
+        color: #333;
+        border: 0px;
+        padding: 6px 10px;
+        font-family: 'element-icons';
+      }
+    }
+  }
+  .foot {
+    clear: both;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 36px;
+    background-color: #e7edf6;
+    .cc-btn {
+      margin-left: 0px;
+      margin-right: 16px;
+    }
+  }
+}

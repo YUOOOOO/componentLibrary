@@ -1,0 +1,313 @@
+.cursor {
+  cursor: pointer;
+}
+// cc- 前缀开头代表样式标准库规范
+// 标准蓝色：Blue 浅蓝：Light Blue 纯蓝：Pure Blue 深蓝：Deep Blue
+// 虚线：dotted line  实现：solid line
+// 命名规则: cc-btn-light-blue
+.cc-btn {
+  color: #666666;
+  background-color: #ffffff;
+  border: 1px solid #DCDCDC;
+}
+.cc-btn-blue {
+  color: #fff;
+  border-radius: 4px;
+  background-color: #0C50A5;
+  border: 1px solid #0C50A5;
+}
+.cc-dotted-line {
+  border-style: dotted;
+}
+.cc-solid-line {
+  border-style: solid;
+}
+.cc-blue {
+  color: #0C50A5;
+}
+
+
+/* zxh - 2026-05-14 动态筛选 */
+.dynamic-filter-box {
+  position: relative;
+  .filter-btn {
+    clear: both;
+    width: 124px;
+    height: 28px;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    z-index: -1;
+    opacity: 0;
+  }
+}
+.dynamic-filter-popover {
+  clear: both;
+  padding: 0px;
+  min-width: 124px;
+  z-index: 1000 !important;
+}
+.dynamic-filter-result {
+  clear: both;
+  width: 124px;
+  height: 28px;
+  line-height: 28px;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  margin-top: 5px;
+  margin-right: 10px;
+}
+.dynamic-filter-name {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  span {
+    font-size: 13px;
+    color: #0C50A5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 90px;
+    display: inline-block;
+    cursor: pointer;
+  }
+  .el-icon-circle-close {
+    cursor: pointer;
+    font-size: 13px;
+    margin-left: 4px;
+    display: none;
+  }
+  .el-icon-arrow-down {
+    font-size: 12px;
+    margin-left: 5px;
+    color: #0C50A5;
+  }
+}
+.dynamic-filter-active:hover {
+  .el-icon-circle-close {
+    display: inline-block;
+  }
+  .el-icon-arrow-down {
+    display: none;
+  }
+}
+.dynamic-filter-view {
+  clear: both;
+  padding: 4px 0px;
+  position: relative;
+  left: 0px;
+  top: 0px;
+  li {
+    clear: both;
+    height: 28px;
+    line-height: 28px;
+    margin: 8px 4px;
+    padding-right: 0px;
+    border-radius: 2px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .label {
+      color: #333;
+      font-size: 12px;
+      font-weight: 400;
+      padding-left: 8px;
+      height: 28px;
+      .el-icon-plus {
+        display: none;
+      }
+    }
+    .label.add {
+      color: #0C50A5;
+      .el-icon-plus {
+        display: inline-block;
+        position: relative;
+        top: -1px;
+        margin-right: 2px;
+        color: #0C50A5;
+        font-size: 10px;
+        font-weight: 600;
+      }
+    }
+    .more {
+      width: 26px;
+      height: 26px;
+      padding-right: 2px;
+      visibility: hidden;
+    }
+  } & .active {
+    .label {
+      color: #0C50A5;
+    }
+    background-color: #e7edf6;
+  } & li:hover {
+    background-color: #e7edf6;
+    .more {
+      visibility: visible;
+    }
+  }
+  .shortcut {
+    clear: both;
+    width: 124px;
+    padding: 4px 0px;
+    border-radius: 4px;
+    background-color: #fff;
+    box-shadow: 0 2px 12px 0 rgba(0,0,0,.1);
+    position: absolute;
+    top: 0px; // 位置动态标记
+    right: -130px; // 位置动态标记
+    .item {
+      display: block;
+      height: 28px;
+      line-height: 28px;
+      padding-left: 8px;
+      margin: 8px 4px;
+      border-radius: 2px;
+      background-color: #fff;
+      font-size: 12px;
+      color: #333;
+      font-weight: 400;
+    } & .item:hover {
+      cursor: pointer;
+      background-color: #e7edf6;
+    }
+    .item.cc-color-red {
+      color: #DD5824;
+    }
+  }
+}
+
+.dynamic-filter-condition {
+  clear: both;
+}
+.filter-condition-popover {
+  clear: both;
+  padding: 10px 0px 16px 0px;
+}
+.filter-condition-head {
+  height: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0px 16px;
+  .title {
+    height: 28px;
+    color: #000000;
+    font-weight: 700;
+    font-size: 14px;
+    font-family: 'PingFangSC-Light', 'PingFang SC', 'STHeitiSC-Light', 'Helvetica-Light', 'Arial', 'sans-serif';
+    span {
+      float: left;
+      height: 28px;
+      line-height: 28px;
+    }
+    img {
+      float: left;
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+      margin: 6px 0px 0px 5px;
+    }
+    .el-input {
+      float: left;
+      width: 200px;
+    }
+    .el-input__inner {
+      font-size: 14px;
+      font-weight: 400;
+      color: #000;
+      border: 1px solid #EBEBEB;
+    }
+    .el-input__inner:focus {
+      border-color: #0C50A5;
+    }
+    .el-input__inner::placeholder {
+      color: #999;
+    }
+  }
+  .close {
+    width: 16px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #8F9BB3;
+  }
+}
+.filter-condition-body {
+  clear: both;
+  height: auto;
+  max-height: 436px;
+  padding: 8px 0px 8px 0px;
+  .body-scroll {
+    min-height: auto;
+    padding: 0px 16px;
+  }
+  .body-scroll-active {
+    height: 426px;
+  }
+  .el-form {
+    clear: both;
+  }
+  .filter-item {
+    clear: both;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 42px;
+    .el-checkbox {
+      clear: both;
+    }
+    .el-form-item {
+      clear: both;
+      margin: 0px;
+      width: 100%;
+      height: 30px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      .el-form-item__label {
+        width: auto !important;
+        line-height: 16px;
+        padding-right: 16px;
+        text-align: left;
+        white-space: nowrap;
+        font-size: 14px;
+        font-weight: 400;
+        color: #333;
+      }
+      .el-input__inner {
+        font-size: 14px;
+        font-weight: 400;
+        color: #333;
+        border: 1px solid #EBEBEB;
+      }
+      .el-input__inner::placeholder {
+        color: #999;
+      }
+      .el-form-item__content {
+        width: 100%;
+        margin-left: 0px !important;
+        // pointer-events: none;
+        .dialog-tools {
+          width: 100%;
+        }
+        .el-cascader {
+          width: 100%;
+        }
+        .el-date-editor.el-input {
+          width: 100%;
+        }
+        .el-select {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+.filter-condition-foot {
+  height: 28px;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0px 16px;
+}

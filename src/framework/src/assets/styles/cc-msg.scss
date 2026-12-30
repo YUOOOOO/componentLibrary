@@ -1,0 +1,201 @@
+/**
+ * cc-alert-成功信息 非浮层元素 用于页面中展示重要的成功信息
+ * cc-alert-success- 成功信息 浮层元素 用于主动操作后的反馈提示
+ * cc-alert-warning- 警告信息 浮层元素 用于主动操作后的反馈提示
+ * cc-alert-error- 错误信息 浮层元素 用于主动操作后的反馈提示
+ */
+.cc-alert-success.is-light {
+  display: flex;
+  align-items: flex-start;
+  min-width: 400px;
+  color: #67C23A;
+  background-color: #F0F9EB;
+  box-shadow: 0px 0px 10px 0px #00000029;
+  .el-alert__icon {
+    width: 16px;
+    line-height: 18px;
+    font-size: 16px;
+  }
+  .el-alert__description {
+    color: #67C23A;
+    line-height: 130%;
+  }
+}
+.cc-alert-warning.is-light {
+  display: flex;
+  align-items: flex-start;
+  min-width: 400px;
+  color: #0C50A5;
+  background-color: #E0EEFF;
+  box-shadow: 0px 0px 10px 0px #00000029;
+  .el-alert__icon {
+    width: 16px;
+    line-height: 18px;
+    font-size: 16px;
+  }
+  .el-alert__description {
+    color: #0C50A5;
+    line-height: 130%;
+  }
+}
+// 失败 包括错误、报错
+.cc-alert-error.is-light {
+  display: flex;
+  align-items: flex-start;
+  min-width: 400px;
+  color: #DD5824;
+  background-color: #FEF0F0;
+  box-shadow: 0px 0px 10px 0px #00000029;
+  .el-alert__icon {
+    width: 16px;
+    line-height: 18px;
+    font-size: 16px;
+  }
+  .el-alert__description {
+    color: #DD5824;
+    line-height: 130%;
+  }
+}
+
+/**
+  * cc-message- 消息提示信息 浮层元素
+  * 常用于主动操作后的反馈提示
+  * cc-message-default 代表消息提示信息
+  * cc-message-full-screen 代表消息提示全屏信息
+  * el-message-success 代表成功信息 element-ui自带class
+  * el-message-warning 代表警告信息 element-ui自带class
+  * el-message-error 代表错误信息 element-ui自带class
+  *
+  */
+.cc-message-default {
+  color: #000;
+  font-size: 14px;
+  line-height: 130%;
+  padding: 18px 24px 16px 24px;
+  border-radius: 2px;
+  box-shadow: 0px 0px 10px 0px #00000029;
+  align-items: start;
+  .el-message__icon {
+    font-size: 16px;
+  }
+  .el-message__content {
+    color: #000;
+    line-height: 130%;
+  }
+  .el-message__closeBtn {
+    top: 26px;
+    font-size: 11px;
+    color: #000;
+    font-weight: bold;
+  }
+  .cc-message-title {
+    color: #000;
+  }
+  .cc-message-text {
+    color: #666;
+    line-height: 130%;
+  }
+  .msg-full-content-link {
+    color:#0C50A5;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+}
+.cc-message-full-screen {
+  width: 90%;
+}
+
+.el-message-success.cc-message-default {
+  background-color: #F0F9EB;
+  .el-message__icon {
+    color: #67C23A;
+  }
+}
+
+.el-message-warning.cc-message-default {
+  background-color: #E0EEFF;
+  .el-message__icon {
+    color: #0C50A5;
+  }
+}
+
+// 失败 包括错误、报错
+.el-message-error.cc-message-default  {
+  background-color: #FEF0F0;
+  .el-message__icon {
+    color: #DD5824;
+  }
+}
+
+/**
+ * cc-tooltip-常用于展示鼠标 hover 时的提示信息
+ */
+.cc-tooltip {
+  overflow-y: auto;
+  max-height: 300px;
+  margin: 0px 80px;
+}
+
+/**
+  * cc-confirm- 确认信息 浮层元素
+  * 常用于删除/提交/确认反馈提示
+  */
+.cc-confirm {
+  clear: both;
+  min-width: 480px;
+  min-height: 194px;
+  padding-bottom: 16px;
+  .el-message-box__header {
+    height: 48px;
+    padding: 0px 24px;
+    border-bottom: 1px solid #ebebeb;
+    .el-message-box__title {
+      color: #000;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: initial;
+      line-height: 48px;
+    }
+    .el-message-box__headerbtn {
+      right: 24px;
+    }
+    .el-message-box__headerbtn .el-message-box__close {
+      top: 12px;
+      color: #666;
+    }
+  }
+  .el-message-box__content {
+    display: flex;
+    align-items: center;
+    padding: 16px 24px;
+    min-height: 96px;
+    color: #000;
+  }
+  .el-message-box__container {
+  }
+  .el-message-box__btns {
+    color: #000;
+    padding: 0px 24px;
+    .el-button {
+      height: 32px;
+      line-height: 32px;
+      padding: 0px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 400;
+      font-family: initial;
+      margin-left: 16px;
+    }
+    .el-button--default {
+      color: #000;
+      background-color: #fff;
+      border: 1px solid #ebebeb;
+    }
+    .el-button--primary {
+      color: #fff;
+      background-color: #0C50A5;
+      border-color: #0C50A5;
+    }
+  }
+}

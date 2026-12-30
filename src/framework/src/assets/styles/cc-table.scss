@@ -1,0 +1,504 @@
+/**
+  * cc-table-代表表格组件库
+  * el-table 样式有问题表格区间的下划线与操作区域的border-bottom下划线对不齐 需要查找一下原因
+  * 当 td中内容动态展示时,比如是一行 二行 三行这种情况，与操作区域的td的下划线对不齐
+  * 
+  */
+.cc-page-table {
+  min-height: calc(100vh - 200px);
+  .table-wrap {
+    position: relative;
+  }
+  .cc-table-vxe-column {
+    position: absolute;
+    top: auto;
+    right: 10px;
+    z-index: 10;
+    background: transparent;
+    .vxe-tools--operate {
+      background: transparent;
+      .vxe-button.vxe-toolbar-custom-target {
+        background: transparent;
+        border: 0px;
+        font-size: 16px;
+        color: #0C50A5;
+        font-weight: 500;
+      }
+    }
+  }
+}
+.el-table.cc-table {
+  clear: both;
+  .el-table__header-wrapper {}
+  .el-table__body-wrapper {}
+  .el-table__header {
+    tr {
+      line-height: 46px;
+      th.el-table__cell {
+        border: 0px;
+        padding-top: 5px;
+        padding-bottom: 5px;
+        background-color: #e7edf6;
+        font-size: 14px;
+        .cell {
+          color: #0C50A5;
+          line-height: 130%;
+          padding-top: 0px;
+          padding-bottom: 0px;
+        }
+      }
+      .el-checkbox .el-checkbox__input.is-indeterminate .el-checkbox__inner {
+        background-color: #0C50A5;
+        border-color: #0C50A5;
+      }
+      .el-checkbox.is-checked .el-checkbox__inner {
+        background-color: #0C50A5;
+        border-color: #0C50A5;
+      }
+    }
+  }
+  .el-table__body {
+    tr {
+      td.el-table__cell {
+        // border: 0px;
+        padding-top: 5px;
+        padding-bottom: 5px;
+        // vertical-align: middle;
+        line-height: 20px;
+        .cell {
+          // color: #666;
+          // padding-top: 0px;
+          // padding-bottom: 0px;
+          line-height: 36px;
+          span {
+            line-height: normal;
+          }
+        }
+      }
+      .el-checkbox .el-checkbox__inner {
+        border: 1px solid #EBEBEB;
+      }
+      .el-checkbox.is-checked .el-checkbox__inner { 
+        background-color: #0C50A5;
+        border-color: #0C50A5;
+      }
+    }
+  }
+  .el-table__fixed-right {
+    .el-table__body {
+      .el-table__row {
+        td.el-table__cell {
+          // border: 0px;
+          // padding-top: 8px;
+          // padding-bottom: 8px;
+          // vertical-align: middle;
+          // line-height: 36px;
+          .cell {
+          }
+          .el-button--text {
+            padding: 0px 0px;
+          }
+        }
+      }
+      .table-operate-more {
+        color: #0C50A5;
+      }
+      .el-button--text:hover {
+        color: #0C50A5;
+        opacity: 0.7;
+      }
+      .cc-color-red:hover {
+        color: #DD5824;
+        opacity: 0.7;
+      }
+    }
+  }
+}
+.el-table--striped.cc-table .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background-color: #F5F5F5;
+}
+.el-table--border.cc-table .el-table__body tr {
+  position: relative;
+
+  > td.el-table__cell {
+    border-bottom: none !important;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background-color: #ebebeb;
+    pointer-events: none;
+  }
+}
+// current-row-当前选中行样式
+// hover-row-鼠标移入行样式
+.el-table.cc-table .el-table__body tr.hover-row {
+  position: relative;
+
+  & > td.el-table__cell {
+    z-index: 1;
+    background-color: #E7EEF6;
+  }
+
+  // &::after {
+  //   content: '';
+  //   position: absolute;
+  //   left: 0;
+  //   right: 0;
+  //   bottom: 0;
+  //   height: 4px;
+  //   z-index: 1;
+  //   box-shadow: 0px 4px 4px 0px #0C50A529;
+  // }
+}
+
+.el-pagination.cc-pagination {
+  height: 32px;
+  padding: 0px 0px;
+  color: #666666;
+  font-weight: 400;
+  font-size: 14px;
+  .el-pagination__total {
+    color: #666;
+    font-size: 14px;
+    height: 32px;
+    line-height: 32px;
+  }
+  .el-pagination__sizes {
+    width: 90px;
+    height: 32px;
+    line-height: 32px;
+    margin: 0px 5px 0px 0px;
+    .el-input {
+      width: 90px;
+      height: 32px;
+      margin: 0px;
+      .el-input__icon {
+        height: 32px;
+        line-height: 32px;
+        color: #999;
+      }
+    }
+    .el-input__inner {
+      color: #000;
+      height: 32px;
+      line-height: 32px;
+    }
+  }
+  .btn-prev {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    margin: 0px;
+    background-color: transparent;
+  }
+  .btn-next {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    margin: 0px;
+    background-color: transparent;
+  }
+  .el-pager {
+    clear: both;
+    .number {
+      min-width: 32px;
+      height: 32px;
+      line-height: 32px;
+      color: #000;
+      border-radius: 4px;
+      border: 1px solid #DDDDDD;
+      background-color: #fff;
+    }
+    .active {
+      color: #fff;
+      border: 1px solid #0C50A5;
+      background-color: #0C50A5;
+    }
+    .btn-quickprev, .btn-quicknext {
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      margin: 0px;
+      padding: 0px;
+      background-color: transparent;
+    }
+  }
+  .el-pagination__jump {
+    height: 32px;
+    line-height: 32px;
+    color: #999;
+    margin-left: 15px;
+  }
+  .el-pagination__editor.el-input {
+    height: 32px;
+    .el-input__inner {
+      height: 32px;
+      line-height: 32px;
+      border: 1px solid #ddd;
+      color: #999;
+    }
+  }
+}
+
+/**
+  * cc-table-dropdown 代表表格组件库的下拉菜单样式
+  * 
+  */
+// el-table-dropdown 定制CSS
+.cc-table-dropdown {
+  clear: both;
+}
+.cc-table-dropdown-menu {
+  clear: both;
+  min-width: 100px;
+  .el-dropdown-menu__item {
+    padding: 0;
+    line-height: 32px;
+    .el-button {
+      font-size: 14px;
+      width: 100%;
+      text-align: left;
+      padding: 0px;
+      height: 32px;
+      line-height: 32px;
+      span {
+        padding: 0px 10px;
+      }
+    }
+  }
+}
+
+/**
+  * cc-table vxe-table-代表vxe表格组件库
+  * .vxe-grid.cc-table：vxe-grid 上写的 class 会落在外层 .vxe-grid 节点，这里一并匹配以保证样式生效
+  */
+.cc-table.vxe-table,
+.vxe-grid.cc-table {
+  width: 100%;
+  // 行底色统一通过 vxe 主题变量声明, 由 vxe 自身的行状态样式(斑马纹/悬停/当前行/勾选等)参与渲染,
+  // 避免在 td 上写死背景色压过 row--hover / row--current 等状态高亮
+  --vxe-ui-table-row-striped-background-color: #F5F5F5;
+  --vxe-ui-table-row-hover-background-color: #E7EEF6;
+  --vxe-ui-table-row-hover-striped-background-color: #E7EEF6;
+  --vxe-ui-table-row-current-background-color: #E7EEF6;
+  --vxe-ui-table-row-hover-current-background-color: #E7EEF6;
+  // 表格头样式
+  .vxe-table--header-wrapper {
+    .vxe-cell {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+      .vxe-cell--title {
+        font-weight: 500;
+        font-size: 14px;
+        color: #0C50A5;
+        font-family: initial;
+      }
+      .vxe-cell--checkbox {
+        .vxe-checkbox--icon {
+          width: 14px;
+          height: 14px;
+          color: #0C50A5;
+        }
+      }
+    }
+    // 表头分隔线
+    .vxe-cell--col-resizable::before {
+      background-color: #e7edf6;
+    }
+  }
+  // 表格体样式
+  .vxe-table--body-wrapper {
+    .vxe-table--body-inner-wrapper {
+      border-bottom: 1px solid #EBEBEB;
+    }
+    .vxe-cell {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+      .el-button--text {
+        font-weight: 400;
+        font-size: 14px;
+        font-family: initial;
+      }
+      .vxe-cell--title {
+        font-weight: 400;
+        font-size: 14px;
+        color: #666;
+      }
+      .vxe-cell--checkbox {
+        .vxe-checkbox--icon {
+          width: 14px;
+          height: 14px;
+          color: #0C50A5;
+        }
+      }
+      .el-icon-more {
+        color: #0C50A5;
+      }
+    }
+   .vxe-body--row.row--hover>.vxe-body--column {
+      .vxe-cell {
+        z-index: 1;
+        background-color: #E7EEF6;
+      }
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 4px;
+        z-index: 1;
+        box-shadow: 0px 4px 4px 0px #0C50A529;
+      }
+    }
+    // 斑马纹底色由 --vxe-ui-table-row-striped-background-color 统一控制(见 .cc-table.vxe-table),
+    // 不在此处写死, 否则会覆盖 vxe 的 row--hover / row--current 等行状态高亮
+  }
+  // 固定右侧列样式
+  .vxe-table--fixed-right-wrapper {
+    .vxe-cell {
+      .el-button--text {
+        font-weight: 400;
+        font-size: 14px;
+      }
+      .el-icon-more {
+        color: #0C50A5;
+      }
+    }
+  }
+  .vxe-table--border-line {
+    border: 0px;
+  }
+  // 个性化列设置样式
+  .vxe-table-custom-wrapper.is--active {
+    min-width: 320px;
+    .vxe-table-custom--handle-wrapper {
+      width: 100%;
+    }
+    .vxe-table-custom--panel-list>li {
+      height: 30px;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 400;
+      color: #0C50A5;
+    }
+    .vxe-table-custom--checkbox-option.is--checked {
+      .vxe-checkbox--icon {
+        color: #0C50A5;
+      }
+      .vxe-checkbox--label {
+        color: #0C50A5;
+      }
+    }
+    .vxe-table-custom--body {
+      .vxe-table-custom--option {
+        .vxe-checkbox--icon {
+          color: #0C50A5;
+        }
+      }
+      .vxe-table-custom--checkbox-label {
+        color: #0C50A5;
+      }
+    }
+    .vxe-table-custom--footer {
+      .vxe-button {
+        color: #0C50A5;
+      }
+      .vxe-button:nth-child(2) {
+        color: #333;
+      }
+      .vxe-button.is--disabled {
+        color: #999;
+      }
+    }
+  }
+}
+
+// 表格border样式
+// .vxe-table--render-default.border--full .vxe-header--column {
+//   background-image:
+//     linear-gradient(var(--vxe-ui-table-border-color), var(--vxe-ui-table-border-color)),
+//     linear-gradient(var(--vxe-ui-table-border-color), var(--vxe-ui-table-border-color));
+// }
+
+.cc-table.vxe-table.border--default {
+  .vxe-table--header-wrapper {
+    background-color: #e7edf6;
+  }
+}
+/**
+  * vxe-grid 表头背景色与 vxe-table 保持一致
+  * vxe 自身有 `.vxe-table--render-default.border--default .vxe-table--header-wrapper`
+  * （background-color: var(--vxe-ui-table-header-background-color)，默认 #f8f8f9）这条同权重规则，
+  * 且 vxe 样式表在通用样式之后加载会覆盖，因此这里多带一层 .vxe-table 提高权重，保证生效
+  */
+.vxe-grid.cc-table .vxe-table {
+  .vxe-table--header-wrapper {
+    background-color: #e7edf6;
+  }
+  .vxe-table--scroll-y-top-corner {
+    background-color: #e7edf6;
+  }
+}
+.cc-table.vxe-table.border--default.sy-pos--right {
+  .vxe-table--scroll-y-top-corner {
+    background-color: #e7edf6;
+  }
+}
+// 固定左侧列阴影取消
+.cc-table.vxe-table--render-default .vxe-table--fixed-left-wrapper.scrolling--middle {
+  box-shadow: none;
+}
+.cc-table.vxe-table--render-default .vxe-table--fixed-left-wrapper.scrolling--middle::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 4px;
+  height: 100%;
+  background-color: #EBEBEB;
+  pointer-events: none;
+  box-shadow: none;
+}
+// 固定右侧列阴影取消
+.cc-table.vxe-table--render-default .vxe-table--fixed-right-wrapper.scrolling--middle {
+  box-shadow: none;
+}
+.cc-table.vxe-table--render-default .vxe-table--fixed-right-wrapper.scrolling--middle::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 4px;
+  height: 100%;
+  background-color: #EBEBEB;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+/**
+  * vxe-grid 分组表头模式样式
+  * 仅对「分组表头模式」生效：给 vxe-grid 加上 cc-table-group 类即可启用（vxe 未提供分组模式类名，
+  * 页面通过该标记类按需开启，避免影响普通 vxe-grid 表格）。
+  * 这里只保留分隔线颜色：vxe 通过 background-image + --vxe-ui-table-border-color 绘制单元格边框，
+  * 默认 #e8eaec 与表头底色过于接近，因此把表头分隔线单独加深，表体分隔线保持 vxe 默认颜色。
+  * 其余表头底色、字号、行色等统一交由 .cc-table 通用样式控制。
+  */
+.vxe-grid.cc-table-group {
+  // 表头：分隔线加深，保证分组表头格子之间有可见的间隔线
+  .vxe-header--column {
+    --vxe-ui-table-border-color: #ccd5e2;
+  }
+
+  // 表体：分隔线保持 vxe 默认颜色
+  .vxe-body--column {
+    --vxe-ui-table-border-color: #e8eaec;
+  }
+}
+ 

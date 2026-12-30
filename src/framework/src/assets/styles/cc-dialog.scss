@@ -1,0 +1,1371 @@
+/**
+  * cc-dialog-代表弹窗组件库
+  * 
+  */
+.cc-dialog {
+  clear: both;
+  // 组件自带样式
+  .el-dialog {
+    left: 50%;
+    width: auto;
+    position: absolute;
+    transform: translateX(-50%);
+    border-radius: 8px;
+    .el-dialog__header {
+      height: 48px;
+      padding: 0px 24px;
+      border-bottom: 1px solid #EBEBEB;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      .cc-dialog-header {
+        clear: both;
+        line-height: 48px;
+        .header-title {
+          font-size: 16px;
+          color: #000000;
+          font-weight: 700;
+        }
+        .title {
+          float: left;
+        }
+        .note {
+          float: left;
+          padding-left: 6px;
+          font-size: 12px;
+          color: #999;
+        }
+        .dialog-header-btns {
+          position: absolute;
+          top: 0px;
+          right: 50px;
+          font-weight: 600;
+          color: #666;
+          .icon {
+            color: #666;
+            font-size: 14px;
+          }
+        }
+      }
+      .el-dialog__headerbtn {
+        top: 16px;
+        .el-dialog__close {
+          color: #666;
+        }
+      }
+    }
+    .el-dialog__body {
+      clear: both;
+      .el-input__inner::placeholder {
+        color: #999;
+        font-size: 14px;
+        font-weight: 400;
+      }
+    }
+    .el-dialog__footer {
+      clear: both;
+    }
+  }
+  // 组件内部样式
+}
+/************************************** 以下代码 待整理 ****************************************/
+/* 弹窗组件化 */
+// cc-dialog-wrap 弹窗组件父级
+// cc-dialog-screen-wrap 全屏弹窗
+// cc-dialog-modal 弹窗组件子级
+
+/* 弹窗定制化 */
+// dialog-base-wrap 基础弹窗
+// dialog-table-wrap 表格弹窗
+// dialog-form-wrap 表单弹窗
+// dialog-compact-wrap 紧凑表单弹窗
+
+// dialog弹窗-组件CSS
+.cc-dialog-wrap {
+  .el-dialog.cc-dialog-modal {
+    .el-dialog__body {
+      padding: 0px 0px 16px 0px;
+      height: auto;
+      max-height: 100% !important;
+      overflow-y: hidden;
+      .cc-dialog-body {
+        clear: both;
+      }
+    }
+    .el-dialog__footer {
+      padding: 0px 24px 16px 0px;
+      .cc-dialog-footer {
+        clear: both;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        .dialog-footer-adds {
+          text-align: left;
+          padding-left: 24px;
+        }
+        .dialog-footer-btns {
+          display: flex;
+          .modal-btn {
+            min-width: 60px;
+            line-height: 30px;
+            padding: 0px 10px;
+            background-color: #f8f8f8;
+            color: #666;
+            border-color: #eee;
+            border-radius: 3px;
+            font-size: 12px;
+          }
+          .red-btn {
+            background-color: #f84a42;
+            border-color: #f84a42;
+            color: #fff;
+          }
+          .green-btn {
+            background-color: rgb(103, 194, 58);
+            border-color: rgb(103, 194, 58);
+            color: #fff;
+          }
+          .el-button--primary, .blue-btn {
+            background-color: #0C50A5;
+            border-color: #0C50A5;
+            color: #fff;
+          }
+          .disabled-btn {
+            background-color: #c8c9cc;
+            border-color: #c8c9cc;
+            color: #fff;
+          }
+        }
+      }
+    }
+    .cc-dialog-footer div:first-child {
+      flex: 1;
+    } 
+    .red {
+      color: #f00;
+    }
+    .blue {
+      color: #409eff;
+    }
+    .gray {
+      color: #999;
+    }
+  }
+}
+
+// dialog弹窗-组件全屏CSS
+.cc-dialog-screen-wrap {
+  overflow-y: hidden;
+  .el-dialog.cc-dialog-modal {
+    width: 98%;
+    height: calc(100vh - 4%);
+    margin-top: 1% !important;
+    margin-left: 1% !important;
+    margin-right: 1% !important;
+    margin-bottom: 1% !important;
+    position: static;
+    left: auto;
+    transform: none;
+    .el-dialog__header {
+      .el-dialog__headerbtn {
+        top: 32px;
+        right: 40px;
+      }
+      .cc-dialog-header {
+        .dialog-header-btns {
+          top: 25px;
+          right: 66px;
+        }
+      }
+    }
+    .el-dialog__body {
+      .search-modal-btns {
+        .el-button {
+          margin-bottom: 10px;
+        }
+      }
+    }
+    .el-dialog__footer {
+      padding: 0px 24px 0px 0px;
+    }
+  }
+  // 内容区域
+  .cc-dialog-modal {
+    .dialog-part {
+      width: 100%;
+      height: 100%;
+    }
+    .dialog-table {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+
+// dialog弹窗-定制基础CSS
+.dialog-base-wrap {
+  clear: both;
+  .dialog-base {
+    .dialog-box {
+      clear: both;
+      padding: 12px 24px;
+      .el-descriptions__header {
+        clear: both;
+        line-height: 32px;
+        margin-bottom: 0px;
+        background-color: #ecf5ff;
+        border-bottom: 1px solid #e2e7f6;
+        .el-descriptions__title {
+          clear: both;
+          font-weight: 500;
+          color: #333;
+          font-size: 15px;
+          padding-left: 10px;
+        }
+      }
+      .el-descriptions__body {
+        .label-title {
+          color: #333;
+        }
+        .is-bordered .el-descriptions-item__cell {
+          padding: 6px 10px;
+        }
+        .dialog-base-img {
+          ul {
+            li {
+              float: left;
+              cursor: pointer;
+              margin-right: 10px;
+            }
+          }
+          .el-image {
+            width: 80px;
+            height: 80px;
+          }
+        }
+      }
+    }
+    .dialog-box-normal {
+      padding-bottom: 0px;
+      .el-descriptions__header {
+        margin-bottom: 10px;
+      }
+      .el-descriptions__body {
+        padding-left: 10px;
+      }
+    }
+  }
+}
+
+// dialog弹窗-定制表格CSS
+.dialog-table-wrap {
+  clear: both;
+  .search-modal {
+    clear: both;
+    display: flex;
+    justify-content: space-between;
+    height: auto;
+    padding: 0px 24px;
+    margin-bottom: 0px;
+    .search-modal-form {
+      width: 70%;
+      height: auto;
+      display: flex;
+      flex-wrap: wrap;
+      .el-form-item {
+        width: 280px;
+        height: 30px;
+        margin-bottom: 10px;
+        .el-form-item__label {
+          line-height: 30px;
+          padding-right: 0px;
+          color: #000;
+        }
+        .el-form-item__content {
+          line-height: 30px;
+        }
+        .el-input__inner {
+          height: 30px;
+          line-height: 30px;
+        }
+      }
+      .input {
+        .el-input__suffix {
+          top: -4px;
+        }
+      }
+    }
+    .search-modal-btns {
+      width: 30%;
+      text-align: right;
+      .search-modal-btns-group {
+        .el-button {
+          margin-bottom: 10px;
+          padding: 8px 15px;
+        }
+      }
+    }
+  }
+  .cc-dialog-body {
+    clear: both;
+    width: 100%;
+    .dialog-table {
+      clear: both;
+      width: 100%;
+      padding-top: 10px;
+      .table-modal {
+        clear: both;
+        padding: 0px 24px;
+        .table-modal-foot {
+          display: flex;
+          margin-top: 12px;
+          justify-content: flex-end;
+        }
+      }
+    }
+  }
+}
+
+// dialog弹窗-定制表单CSS
+.dialog-form-wrap {
+  clear: both;
+  .el-dialog.cc-dialog-modal {
+    .cc-dialog-body {
+      padding-top: 16px;
+    }
+    .dialog-form,
+    .dialog-wrap {
+      width: calc(100% - 48px) !important;
+      display: flex;
+      margin: 0px 24px;
+      justify-content: space-between;
+      .dialog-box {
+        width: 100%;
+        margin: 0px 0px;
+        .dialog-select {
+          width: 100%;
+          .el-select__caret {
+            position: relative;
+            top: -2px;
+          }
+          .el-select__caret.is-reverse {
+            top: 0px;
+          }
+        }
+        .el-form-item {
+          /* margin-bottom: 10px; */
+          .el-input__inner {
+            height: 30px;
+            line-height: 30px;
+          }
+          .el-form-item__error {
+            padding-top: 0px;
+          }
+        }
+        .selectrange {
+          clear: both;
+          .fen {
+            color: #ccc;
+            padding: 0px 5px;
+          }
+        }
+        .text {
+          color: #888;
+          line-height: 18px;
+          padding-top: 11px;
+        }
+        .modal-check {
+          .el-checkbox {
+            float: left;
+            height: 30px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// dialog弹窗-定制紧凑表单CSS
+.dialog-compact-wrap {
+  clear: both;
+  // 标题和头部定制CSS
+  .dialog-part {
+    clear: both;
+    width: 100%;
+    padding-top: 16px;
+    .modal-dialog {
+      width: 100%;
+    }
+    .dialog-wrap {
+      margin: 0px;
+    }
+    .dialog-part-scroll {
+      clear: both;
+      margin: 0px 24px 0px;
+      height: 100%;
+      overflow: hidden;
+      overflow-y: auto;
+    }
+    .dialog-box {
+      clear: both;
+      height: auto;
+      margin: 0px 0px 24px;
+      .title {
+        clear: both;
+        color: #0C50A5;
+        height: 30px;
+        padding: 0px 12px 0px 16px;
+        background-color: #e7edf6;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .tl {
+          font-size: 14px;
+          font-weight: 400;
+          line-height: 18px;
+          .note {
+            color: #999;
+            font-size: 12px;
+            padding-left: 6px;
+            color: red;
+          }
+          .red {
+            font-size: 14px;
+            color: red;
+            padding: 0px 3px;
+            vertical-align: middle;
+          }
+        }
+        .tr {
+          float: right;
+          .el-button {
+            padding: 0px;
+            height: 30px;
+            line-height: 30px;
+            margin-left: 10px;
+            font-size: 12px;
+            font-weight: 400;
+            color: #0C50A5;
+          }
+          .el-button.add {
+            padding-right: 10px;
+          }
+          .icon-arrow {
+            width: 40px;
+            height: 29px;
+            position: relative;
+            top: 1px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0px 4px 0px 0px;
+            margin-left: 10px;
+            span {
+              font-size: 12px;
+              font-weight: 400;
+              color: #0C50A5;
+            }
+            img {
+              width: 8px;
+              transition: 0.28s;
+            }
+            .icon-arrow-down {
+              transform: rotate(180deg);
+            }
+          }
+        }
+      }
+    }
+    .dialog-box:last-of-type {
+      margin-bottom: 1px;
+    }
+    .bigtitle {
+      clear: both;
+      font-size: 24px;
+      color: #333;
+      padding: 6px 24px;
+      line-height: 30px;
+      text-align: center;
+    }
+    .subtitle {
+      clear: both;
+      padding: 0px 24px;
+      margin-top: 0px;
+      color: #666;
+      text-align: center;
+      height: 22px;
+      line-height: 22px;
+      .sub-tl {
+        float: left;
+      }
+      .sub-tr {
+        float: right;
+      }
+      .t {}
+    }
+  }
+  // v2版本
+  .dialog-part-v2 {
+    height: 100%;
+    .dialog-tools {
+      display: flex;
+    }
+    .part-add-scroll {
+      height: calc(100vh - 270px) !important;
+    }
+    .dialog-box {
+      .title .tr {
+        display: flex;
+      }
+    }
+  }
+  // Excel常规表格定制CSS
+  .tableexcel {
+    clear: both;
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    tr {
+      clear: both;
+      width: 100%;
+      th {
+        clear: both;
+        color: #666;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 18px;
+        padding: 6px 16px 5px 3px;
+        text-align: right;
+        background-color: #f7f7f7;
+        border: 1px solid #EBEBEB;
+        .star {
+          font-size: 16px;
+          padding-right: 4px;
+          color: #ff0000;
+        }
+      }
+      td {
+        clear: both;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 18px;
+        padding: 6px 3px 5px;
+        outline: none;
+        border: 1px solid #EBEBEB;
+        .value {
+          float: left;
+          color: #333;
+          width: 100%;
+          outline: none;
+          padding-left: 10px;
+          span.success {
+            color: blue;
+          }
+          span.fail {
+            color: red;
+          }
+          span.warn {
+            color: #e3c500;
+          }
+        }
+        // 单行文本定制CSS
+        .excel-input {
+          .el-input {
+            font-size: 13px;
+            .el-input__inner {
+              border: 0px;
+              border-radius: 0px;
+              height: 20px;
+              line-height: 20px;
+              padding: 0px;
+            }
+          }
+          .el-autocomplete {
+            width: 100%;
+          }
+        }
+        // 多行文本定制CSS
+        .excel-textarea {
+          .el-textarea {
+            .el-textarea__inner {
+              padding: 0px;
+              border: 0px;
+              font-size: 13px;
+              resize: none;
+              font-family: sans-serif;
+            }
+          }
+        }
+        // 日期时间定制CSS
+        .excel-datetime {
+          .el-date-editor {
+            .el-input__inner {
+              border: 0px;
+              line-height: 20px;
+              height: 20px;
+              border-radius: 0px;
+              font-size: 13px;
+              padding-left: 0px;
+              padding-right: 0px;
+            }
+            .el-input__prefix {
+              display: none;
+            }
+            .el-icon-circle-close {
+              line-height: 20px;
+            }
+          }
+          .el-range-editor.el-input__inner{
+            border: 0px;
+            line-height: 20px;
+            height: 20px;
+            border-radius: 0px;
+            padding-left: 0px;
+            padding-right: 0px;
+            .el-range__icon.el-icon-date{
+              display: none;
+            }
+            .el-range-input{
+              font-size: 13px;
+              text-align: left;
+            }
+            .el-range-separator{
+              line-height: 14px;
+              width: auto;
+              margin-right: 10px;
+            }
+            .el-range__close-icon{
+              line-height: 14px;
+            }
+          }
+        }
+        // 单选定制CSS
+        .excel-radio {
+          clear: both;
+          width: 100%;
+          position: relative;
+          .el-radio {
+            margin-right: 10px;
+            .el-radio__inner {
+              width: 13px;
+              height: 13px;
+              margin-top: 1px;
+              color: #000;
+              border-color: #0C50A5;
+            }
+            .el-radio__label {
+              font-size: 13px;
+              padding-left: 6px;
+            }
+            .el-radio__input.is-checked .el-radio__inner {
+              background-color: #0C50A5;
+            }
+          }
+          .el-radio.is-checked {
+            .el-radio__label {
+              color: #0C50A5;
+            }
+          }
+        }
+        // 复选定制CSS
+        .excel-checkbox {
+          width: 100%;
+          clear: both;
+          position: relative;
+          .el-checkbox {
+            float: left;
+            margin-right: 20px;
+            .el-checkbox__label {
+              line-height: 16px;
+              font-size: 13px;
+            }
+          }
+        }
+        // 下拉定制CSS
+        .excel-selected {
+          clear: both;
+          .el-select {
+            display: block;
+            .el-input__inner {
+              border: 0px;
+              line-height: 20px;
+              height: 20px;
+              border-radius: 0px;
+              font-size: 13px;
+              padding-left: 0px;
+              padding-right: 0px;
+            }
+            .el-input__suffix {
+              .el-icon-arrow-up,
+              .el-icon-arrow-down {
+                display: none;
+              }
+              .el-input__icon {
+                line-height: 20px;
+              }
+            }
+          }
+        }
+        // 下拉多选定制CSS
+        .excel-multipleselected {
+          .el-tag {
+            margin-left: 0px;
+            margin-right: 3px;
+          }
+          /*.el-input {
+            height: 20px;
+            .el-input__inner {
+              height: 20px !important;
+            }
+          }*/
+          .el-select__input {
+            margin-left: 5px;
+          }
+        }
+        // 上传附件定制CSS
+        .excel-fileload {
+          clear: both;
+          width: calc(100% - 24px);
+          .upload-box {
+            float: left;
+            .el-upload {
+              float: left;
+              position: relative;
+              z-index: 1;
+              padding-right: 10px;
+              .el-button {
+                padding: 5px 10px;
+                background: #0C50A5;
+                border-color: #0C50A5;
+              }
+              .el-button.is-disabled {
+                opacity: 0.3;
+              }
+            }
+            .el-upload__tip {
+              float: left;
+              line-height: 24px;
+              margin-top: 0px;
+              padding-left: 0px;
+            }
+            // 遮照层
+            .upload-cover-back {
+              position: absolute;
+              top: 0px;
+              left: 0px;
+              z-index: 10;
+              background-color: #fff;
+              opacity: 0;
+              width: 100%;
+              height: 100%;
+            }
+          }
+          .error-msg {
+            clear: both;
+            color: red;
+            font-size: 13px;
+            padding-top: 6px;
+            padding-left: 0px;
+          }
+          .excel-btn-down {
+            float: left;
+            padding: 5px 10px;
+          }
+          .excel-btn-text {
+            padding: 0px;
+            font-size: 13px;
+            line-height: 24px;
+            text-decoration: underline;
+          }
+          .excel-btn-text:hover {
+            text-decoration: none;
+          }
+          // 导入结果
+          .excel-load-result {
+            clear: both;
+            padding-top: 4px;
+            .t {
+              float: left;
+            }
+            .success {
+              float: left;
+              color: blue;
+              padding-right: 10px;
+              span {
+                font-size: 14px;
+                font-weight: 600;
+                padding-right: 2px;
+              }
+            }
+            .fail {
+              float: left;
+              color: red;
+              cursor: pointer;
+              .num {
+                font-size: 14px;
+                font-weight: 600;
+                padding-right: 2px;
+              }
+              .icon {
+                position: relative;
+                left: 2px;
+                top: -3px;
+              }
+            }
+          }
+          // 导入成功
+          .excel-load-success {
+            clear: both;
+            padding-top: 2px;
+            padding-bottom: 2px;
+            .t {
+              float: left;
+            }
+            .result {
+              float: left;
+              padding-right: 10px;
+              .url {
+                cursor: pointer;
+                color: #409eff;
+                text-decoration: underline;
+              }
+              .url:hover {
+                text-decoration: none;
+                a {
+                  text-decoration: none;
+                }
+              }
+              .icon {
+                cursor: pointer;
+                margin-left: 2px;
+              }
+            }
+          }
+        }
+        .icon-fileload {
+        }
+        // 标签定制CSS
+        .excel-el-tag {
+          clear: both;
+          span {
+            height: 18px;
+            line-height: 18px;
+            margin-right: 10px;
+          }
+        }
+        .icon {
+          float: right;
+          color: #0C50A5;
+          font-size: 16px;
+          .el-icon-search {
+            margin-top: 2px;
+          }
+        }
+        .emptys {
+          position: absolute;
+          top: 0px;
+          right: 0px;
+          color: red;
+        }
+        .empty ::placeholder {
+          color: red;
+        }
+        // 自定义标识样式
+        .dialog-input-flag {
+          clear: both;
+          .el-input {
+            .el-input__inner {
+              color: var(--input-flag-color);
+            }
+          }
+        }
+        .dialog-select-flag {
+          clear: both;
+          .el-input {
+            .el-input__inner {
+              color: var(--select-flag-color);
+            }
+          }
+        }
+        .dialog-datetime-flag {
+          clear: both;
+          .el-input {
+            .el-input__inner {
+              color: var(--datetime-flag-color);
+            }
+          }
+        }
+      }
+      td.form-validate .value {
+        width: calc(100% - 24px);
+      }
+      td.form-validate .value.excel-radio {
+        width: calc(100% - 4px);
+      }
+      .tl {
+        text-align: left;
+      }
+      .tr {
+        text-align: right;
+      }
+    }
+    // 去掉只读背景色
+    .el-input.is-disabled .el-input__inner {
+      background-color: transparent;
+    }
+    .el-textarea.is-disabled .el-textarea__inner {
+      background-color: transparent;
+    }
+  }
+}
+
+// cc-dialog组件样式2.2.0向下兼容
+.cc-dialog-wrap.dialog-compact-wrap {
+  .dialog-part {
+    width: 100%;
+  }
+}
+
+
+// thead自定义筛选索引
+.reader-thead-wrap {
+  clear: both;
+  .reader-thead-name {
+    clear: both;
+    .icon {
+      font-size: 12px;
+      padding-left: 4px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  }
+  .reader-thead-body {
+    clear: both;
+    z-index: 1999;
+    top: 32px;
+    left: -20px;
+    position: absolute;
+    width: 292px;
+    height: auto;
+    padding: 12px;
+    display: none;
+    background-color: #fff;
+    border: 1px solid #eee;
+    box-shadow: 0px 0px 3px #eee;
+    .input {
+      width: 200px;
+    }
+    .button {
+      margin-left: 10px;
+    }
+  }
+  .reader-thead-body-show {
+    display: block;
+  }
+}
+.el-table .render-header-wrapper {
+  overflow: visible;
+  th.el-table__cell {
+    overflow: visible;
+    .cell {
+      overflow: visible;
+    }
+  }
+}
+
+// Table 添加复制定制CSS
+.table-excel-wrap {
+  .base-table.el-table .el-table__body tr.hover-row > td.el-table__cell {
+    background-color: #fff;
+  }
+  .base-table.el-table {
+    border: 1px solid #d8dce5;
+    th {
+      line-height: 20px;
+      font-size: 13px;
+      padding: 1px 10px 0px;
+      border-right: 1px solid #d8dce5;
+      .cell {
+        line-height: 20px;
+        padding: 4px 0px 4px;
+      }
+    }
+    td {
+      font-size: 13px;
+      line-height: 20px;
+      border-right: 1px solid #d8dce5;
+      .cell {
+        line-height: 20px;
+        padding: 6px 10px 4px;
+        font-size: 13px;
+        .el-button {
+          font-size: 13px;
+          padding: 0px;
+        }
+        .red {
+          color: red;
+        }
+      }
+    }
+    td.excel-edit {
+      .cell {
+        padding: 0px;
+        .scope {
+          float: left;
+          width: calc(100% - 26px);
+          .el-input__prefix {
+            display: none;
+          }
+          .el-input__suffix {
+            .el-icon-arrow-up,
+            .el-icon-arrow-down {
+              display: none;
+            }
+            .el-input__icon {
+              line-height: 30px;
+            }
+          }
+          .el-textarea {
+            .el-textarea__inner {
+              padding: 0px;
+              border: 0px;
+              font-size: 13px;
+              resize: none;
+            }
+          }
+          .empty ::placeholder {
+            color: red;
+          }
+        }
+        .icon {
+          float: right;
+          color: #409EFF;
+          font-size: 16px;
+          line-height: 30px;
+        }
+        .el-input__inner {
+          border-radius: 0px;
+          line-height: 30px;
+          height: 30px;
+          border: 0px;
+          font-size: 13px;
+          padding: 0px 10px;
+        }
+      }
+    }
+    td.excel-input {
+      .cell {
+        .el-input__inner {
+        }
+      }
+    }
+    td.excel-textarea {
+      padding: 0px 0px 0px 10px;
+      .excel-cell-input {
+        padding-top: 6px;
+        padding-bottom: 4px;
+      }
+      .el-textarea {
+        .el-textarea__inner {
+          line-height: 18px;
+        }
+      }
+    }
+    td.excel-radio {
+      clear: both;
+      width: 100%;
+      position: relative;
+      .scope {
+        padding-left: 10px;
+      }
+      .el-radio {
+        margin-right: 10px;
+        .el-radio__inner {
+          width: 13px;
+          height: 13px;
+          margin-top: 1px;
+          color: #000;
+          border-color: #0C50A5;
+        }
+        .el-radio__label {
+          font-size: 13px;
+          padding-left: 6px;
+        }
+      }
+    }
+    .emptys {
+      position: absolute;
+      top: 0px;
+      right: 0px;
+      color: red;
+      line-height: 28px;
+    }
+    .empty ::placeholder {
+      color: red;
+    }
+    // 去掉只读背景色
+    .el-input.is-disabled .el-input__inner {
+      background-color: transparent;
+    }
+    .el-textarea.is-disabled .el-textarea__inner {
+      background-color: transparent;
+    }
+  }
+  // 禁用复选框颜色加深
+  .el-checkbox__input.is-disabled .el-checkbox__inner {
+    background-color: #dfe2e9;
+    border-color: #d1d1d1;
+  }
+}
+
+/* 为了解决内容过多悬浮页面抖动的问题 */
+.el-table .cell {
+  .msg-tool-tip {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+.el-tooltip__popper.is-dark {
+  .tip-content {
+    padding: 10px;
+    max-height: calc(100vh - 200px);
+    overflow: auto;
+  }
+}
+
+/* 弹窗el-cascader类型CSS设置 */
+.cc-dialog-body .dialog-box-table {
+  .el-cascader {
+    clear: both;
+    width: 99%;
+    line-height: 20px;
+    .el-input__inner {
+      height: 20px;
+      line-height: 20px;
+      border: 0px;
+      padding-left: 10px;
+      font-size: 13px;
+    }
+    .el-input__suffix {
+      right: -2px;
+      .el-input--mini .el-input__icon {
+        width: 18px;
+      }
+      .el-input__icon.el-icon-circle-close {
+        line-height: 20px;
+      }
+    }
+    .el-icon-arrow-down {
+      width: 18px;
+      color: #409eff;
+      font-size: 16px;
+      line-height: 20px;
+    }
+  }
+}
+
+/* 表格平面化CSS */
+.dialog-compact-wrap.dialog-table-plane {
+  clear: both;
+  position: static !important;
+  margin-top: 10px !important;
+  .el-dialog.cc-dialog-modal {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    box-shadow: none !important;
+    margin: 0px 0px 0px !important;
+    .el-dialog__header {
+      display: none;
+    }
+    .el-dialog__body {
+      padding-bottom: 0px;
+      .cc-dialog-body {
+        width: 100% !important;
+      }
+      .dialog-part {
+        padding-top: 0px;
+        .dialog-part-scroll {
+          margin: 0px 0px !important;
+          .dialog-box {
+            margin-bottom: 0px;
+          }
+        }
+      }
+    }
+    .el-dialog__footer {
+      display: inline-block;
+      padding: 0px 0px 15px !important;
+      width: 100%;
+      text-align: center;
+      .cc-dialog-footer {
+        width: 100%;
+        display: inline-block;
+      }
+    }
+    .el-dialog__footer.footer-hidden {
+      display: none;
+    }
+  }
+}
+
+/* 列设置 */
+.cc-page-table {
+  .table-wrap .base-table {
+    .el-table__header {
+      clear: both;
+    }
+    .cell {
+      .link {
+        cursor: pointer;
+        color: #409EFF;
+        text-decoration: underline;
+      }
+      .link:hover {
+        text-decoration: none;
+      }
+    }
+    .empty-column {
+      clear: both;
+    }
+  }
+  .el-table--scrollable-y .el-table__body-wrapper {
+    height: 100%;
+  }
+}
+
+.table-column-filter {
+  clear: both;
+  .table-column-filter-head {
+    clear: both;
+    .icon {
+      font-size: 12px;
+      margin-left: 2px;
+    }
+  }
+}
+.table-column-filter-body {
+  clear: both;
+  width: 100%;
+  .input {
+    width: 74%;
+    float: left;
+  }
+  .button {
+    float: right;
+    background-color: #0C50A5;
+    border-color: #0C50A5;
+  }
+}
+// 列设置-在线编辑
+.base-table.el-table .el-table__body tr > td.column-edit {
+  .cell {
+    padding: 0px 0px;
+  }
+  .column-cell {
+    padding: 0px 10px;
+  }
+  .column-edit-cell {
+    position: relative;
+    .el-input__inner {
+      position: relative;
+      top: -1px;
+      height: 35px;
+      line-height: 35px;
+      border: 0px;
+      border-radius: 0px;
+      font-size: 14px;
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+    .el-select {
+      width: 100%;
+    }
+    .triangle-icon {
+      position: absolute;
+      top: 0px;
+      left: -2px;
+      clip-path: polygon(50% 0, 0 100%, 100% 100%);
+      height: 4px;
+      width: 8px;
+      background-color: red;
+      transform: rotate(-45deg);
+    }
+    .edit-value {
+      padding: 0px 10px;
+    }
+  }
+}
+// dialog弹窗-定制删栏CSS
+.dialog-fence-wrap {
+  clear: both;
+  .cc-dialog-body {
+    display: flex;
+    margin: 0px 12px;
+    .cc-dialog-fence {
+      width: 100%;
+    }
+  }
+  .dialog-part {
+    clear: both;
+    .dialog-part-scroll {
+      margin: 0px 12px 0px;
+    }
+  }
+  .dialog-part-v2 {
+    clear: both;
+  }
+}
+
+/*** 主框-通用分页符 ***/
+.el-pagination.is-background .el-pager li:not(.disabled).active {
+  background-color: #0C50A5;
+}
+
+/**
+ * 弹窗组件-局部全屏CSS
+ */
+.cc-dialog.cc-part-fullscreen-dialog {
+  .el-dialog {
+    width: calc(100% - 48px);
+    height: calc(100% - 48px);
+    top: 24px !important;
+    bottom: 0px;
+    margin: 0px 24px 0px 0px;
+    margin-top: 0px !important;
+    .cc-dialog-fit-width {
+      width: 100% !important;
+    }
+    .cc-dialog-fit-mini-width {
+      width: 100% !important;
+    }
+  }
+}
+.cc-dialog.cc-dialog-menu-collapse.cc-part-fullscreen-dialog {
+  .el-dialog {
+    height: calc(100% - 48px);
+  }
+}
+
+// 当屏幕宽度大于1360px时 用height: calc(100% - 60px); 否则用height: calc(100% - 48px);
+@media (min-width: 1361px) {
+  // .cc-dialog.cc-part-fullscreen-dialog {
+  //   .el-dialog {
+  //     height: calc(100% - 60px);
+  //   }
+  // }
+}
+
+/**
+ * 弹窗内置组件(dialog-tools)-必填校验失败时 占位符"需填写"标红
+ * 原 .empty ::placeholder 仅存在于旧Excel表格编辑上下文, 未覆盖dialog-input/dialog-select组件结构
+ */
+.cc-dialog-wrap.dialog-compact-wrap .dialog-tools .value .el-input.empty .el-input__inner::placeholder,
+.cc-dialog-wrap.dialog-compact-wrap .dialog-tools .value .el-select.empty .el-input .el-input__inner::placeholder,
+.cc-dialog-wrap.dialog-compact-wrap .dialog-tools .value .el-textarea.empty .el-textarea__inner::placeholder {
+  color: #ff0000;
+}

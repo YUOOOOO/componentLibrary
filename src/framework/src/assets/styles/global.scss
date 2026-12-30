@@ -1,0 +1,437 @@
+/*** 主框-顶栏+侧边栏区域 ***/
+@use "./main.scss";
+/*** 主框-筛选区域 ***/
+@use "./search.scss";
+/*** 主框-表格区域 ***/
+@use "./table.scss";
+/*** 主框-标准库区域 ***/
+@use "./cc-standard-library.scss";
+/*** 主框-uac入口区域 ***/
+.uac-app-210813.icon.entry {
+  display: none !important;
+}
+
+/***************************** 待整合 start ********************************/
+.layout-page .app-main.app-main-tags-basic {
+  overflow: hidden;
+}
+.user-page .user-body .table-part {
+  box-shadow: none;
+  border-top: 1px solid #d8dce5;
+}
+
+// flow流程图定制CSS
+.flowchart-wrap {
+  .flowchart-title {
+    height: 39px;
+    line-height: 39px;
+    padding-left: 10px;
+    color: #909399;
+    background-color: #f5f7fa;
+    border-bottom: 1px solid #e4e7ed;
+  }
+  .flowchart-body {
+    position: relative;
+    overflow: auto;
+    height: calc(100vh - 148px);
+    .el-card__body {
+      padding: 10px;
+    }
+    .flowchart-box {
+      clear: both;
+      .kuai {
+        display: flex;
+        padding: 6px 0px 6px;
+        line-height: 18px;
+        .t {
+          width: 80px;
+          color: #888;
+        }
+        .v {
+          width: calc(100% - 80px);
+        }
+        .blue {
+          color: blue;
+        }
+        .red {
+          color: red;
+        }
+      }
+    }
+    .el-timeline {
+      clear: both;
+      padding: 20px 14px 10px;
+    }
+  }
+  .flowchart-btn {
+    clear: both;
+    text-align: left;
+    margin: 0px 0px 20px 42px;
+  }
+}
+.flowchart-border {
+  border: 1px solid #e4e7ed;
+}
+.flowchart-wrap-screen {
+  width: 100%;
+  .flowchart-body {
+    height: calc(100vh - 42px);
+  }
+}
+
+/***************************** 待整合 end ********************************/
+
+/* 按钮样式 */
+.table-part {
+  .space-between {
+    padding-bottom: 10px;
+  }
+  .el-button [class*="el-icon-"] + span {
+    margin-left: 0px;
+  }
+  .table-scope-select {
+    clear: both;
+    .el-input__inner {
+      height: 30px;
+      line-height: 30px;
+      font-size: 12px;
+    }
+    .el-select__caret {
+      height: 30px;
+      line-height: 30px;
+    }
+  }
+  .table-scope-input {
+    clear: both;
+    .el-input__inner {
+      height: 30px;
+      line-height: 30px;
+      font-size: 12px;
+    }
+  }
+  .del,
+  .red {
+    color: #ff0000;
+  }
+  .success {
+    color: #409eff;
+  }
+  .warn {
+    color: #f7b200;
+  }
+  .underline {
+    cursor: pointer;
+    color: #409eff;
+    text-decoration: underline;
+  }
+  & :hover {
+    text-decoration: none;
+  }
+}
+
+// 消息中心
+.message-dropdown .el-dropdown-menu__item {
+  line-height: 30px;
+  padding-left: 16px;
+}
+
+/*** ajax loading样式 ***/
+#nprogress .bar {
+  background: rgb(77, 204, 244) !important;
+  top: 54px !important;
+}
+
+/*** UAC统一入口样式 ***/
+.uac-app-210813.icon.entry {
+  width: 26px !important;
+  height: 24px !important;
+  cursor: pointer !important;
+  position: absolute !important;
+  background-color: transparent !important;
+}
+.uac-app-210813.icon.entry .dot {
+  background-color: #fff !important;
+}
+.uac-app-210813.drawer {
+  z-index: 3000 !important;
+}
+
+/*** 全局设置 ***/
+input[aria-hidden=true] {
+  display: none !important;
+}
+
+/*** 内置组件 dialog-fileupload 样式 ***/
+.file-download-loading {
+  clear: both;
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  z-index: 2;
+  top: 0px;
+  width: 100%;
+  min-width: 100px;
+}
+.la-line-spin-fade-rotating {
+  clear: both;
+  z-index: 2;
+}
+.file-download-text {
+  clear: both;
+  margin-left: 6px;
+  z-index: 2;
+  font-size: 12px;
+  color: #409eff;
+  text-shadow: 0px 1px 2px #ffffff;
+}
+.file-download-back {
+  opacity: 0.9;
+  width: 100%;
+  height: 17px;
+  position: absolute;
+  left: 0px;
+  z-index: 1;
+  background-color: #ecf5ff;
+}
+/*!
+ * Load Awesome v1.1.0 (http://github.danielcardoso.net/load-awesome/)
+ * Copyright 2015 Daniel Cardoso <@DanielCardoso>
+ * Licensed under MIT
+ */
+.la-line-spin-fade-rotating,
+.la-line-spin-fade-rotating > div {
+    position: relative;
+    -webkit-box-sizing: border-box;
+      -moz-box-sizing: border-box;
+            box-sizing: border-box;
+}
+.la-line-spin-fade-rotating {
+    display: block;
+    font-size: 0;
+    color: #fff;
+}
+.la-line-spin-fade-rotating.la-dark {
+    color: #333;
+}
+.la-line-spin-fade-rotating > div {
+    display: inline-block;
+    float: none;
+    background-color: currentColor;
+    border: 0 solid currentColor;
+}
+.la-line-spin-fade-rotating {
+    width: 32px;
+    height: 32px;
+    -webkit-animation: ball-spin-fade-rotating-rotate 6s infinite linear;
+      -moz-animation: ball-spin-fade-rotating-rotate 6s infinite linear;
+        -o-animation: ball-spin-fade-rotating-rotate 6s infinite linear;
+            animation: ball-spin-fade-rotating-rotate 6s infinite linear;
+}
+.la-line-spin-fade-rotating > div {
+    position: absolute;
+    width: 2px;
+    height: 10px;
+    margin: 2px;
+    margin-top: -5px;
+    margin-left: -1px;
+    border-radius: 0;
+    -webkit-animation: line-spin-fade-rotating 1s infinite ease-in-out;
+      -moz-animation: line-spin-fade-rotating 1s infinite ease-in-out;
+        -o-animation: line-spin-fade-rotating 1s infinite ease-in-out;
+            animation: line-spin-fade-rotating 1s infinite ease-in-out;
+}
+.la-line-spin-fade-rotating > div:nth-child(1) {
+    top: 15%;
+    left: 50%;
+    -webkit-transform: rotate(0deg);
+      -moz-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+            transform: rotate(0deg);
+    -webkit-animation-delay: -1.125s;
+      -moz-animation-delay: -1.125s;
+        -o-animation-delay: -1.125s;
+            animation-delay: -1.125s;
+}
+.la-line-spin-fade-rotating > div:nth-child(2) {
+    top: 25.2512626585%;
+    left: 74.7487373415%;
+    -webkit-transform: rotate(45deg);
+      -moz-transform: rotate(45deg);
+        -ms-transform: rotate(45deg);
+        -o-transform: rotate(45deg);
+            transform: rotate(45deg);
+    -webkit-animation-delay: -1.25s;
+      -moz-animation-delay: -1.25s;
+        -o-animation-delay: -1.25s;
+            animation-delay: -1.25s;
+}
+.la-line-spin-fade-rotating > div:nth-child(3) {
+    top: 50%;
+    left: 85%;
+    -webkit-transform: rotate(90deg);
+      -moz-transform: rotate(90deg);
+        -ms-transform: rotate(90deg);
+        -o-transform: rotate(90deg);
+            transform: rotate(90deg);
+    -webkit-animation-delay: -1.375s;
+      -moz-animation-delay: -1.375s;
+        -o-animation-delay: -1.375s;
+            animation-delay: -1.375s;
+}
+.la-line-spin-fade-rotating > div:nth-child(4) {
+    top: 74.7487373415%;
+    left: 74.7487373415%;
+    -webkit-transform: rotate(135deg);
+      -moz-transform: rotate(135deg);
+        -ms-transform: rotate(135deg);
+        -o-transform: rotate(135deg);
+            transform: rotate(135deg);
+    -webkit-animation-delay: -1.5s;
+      -moz-animation-delay: -1.5s;
+        -o-animation-delay: -1.5s;
+            animation-delay: -1.5s;
+}
+.la-line-spin-fade-rotating > div:nth-child(5) {
+    top: 84.9999999974%;
+    left: 50.0000000004%;
+    -webkit-transform: rotate(180deg);
+      -moz-transform: rotate(180deg);
+        -ms-transform: rotate(180deg);
+        -o-transform: rotate(180deg);
+            transform: rotate(180deg);
+    -webkit-animation-delay: -1.625s;
+      -moz-animation-delay: -1.625s;
+        -o-animation-delay: -1.625s;
+            animation-delay: -1.625s;
+}
+.la-line-spin-fade-rotating > div:nth-child(6) {
+    top: 74.7487369862%;
+    left: 25.2512627193%;
+    -webkit-transform: rotate(225deg);
+      -moz-transform: rotate(225deg);
+        -ms-transform: rotate(225deg);
+        -o-transform: rotate(225deg);
+            transform: rotate(225deg);
+    -webkit-animation-delay: -1.75s;
+      -moz-animation-delay: -1.75s;
+        -o-animation-delay: -1.75s;
+            animation-delay: -1.75s;
+}
+.la-line-spin-fade-rotating > div:nth-child(7) {
+    top: 49.9999806189%;
+    left: 15.0000039834%;
+    -webkit-transform: rotate(270deg);
+      -moz-transform: rotate(270deg);
+        -ms-transform: rotate(270deg);
+        -o-transform: rotate(270deg);
+            transform: rotate(270deg);
+    -webkit-animation-delay: -1.875s;
+      -moz-animation-delay: -1.875s;
+        -o-animation-delay: -1.875s;
+            animation-delay: -1.875s;
+}
+.la-line-spin-fade-rotating > div:nth-child(8) {
+    top: 25.2506949798%;
+    left: 25.2513989292%;
+    -webkit-transform: rotate(315deg);
+      -moz-transform: rotate(315deg);
+        -ms-transform: rotate(315deg);
+        -o-transform: rotate(315deg);
+            transform: rotate(315deg);
+    -webkit-animation-delay: -2s;
+      -moz-animation-delay: -2s;
+        -o-animation-delay: -2s;
+            animation-delay: -2s;
+}
+.la-line-spin-fade-rotating.la-sm {
+    width: 16px;
+    height: 16px;
+}
+.la-line-spin-fade-rotating.la-sm > div {
+    width: 1px;
+    height: 4px;
+    margin-top: -2px;
+    margin-left: 0;
+}
+.la-line-spin-fade-rotating.la-2x {
+    width: 64px;
+    height: 64px;
+}
+.la-line-spin-fade-rotating.la-2x > div {
+    width: 4px;
+    height: 20px;
+    margin-top: -10px;
+    margin-left: -2px;
+}
+.la-line-spin-fade-rotating.la-3x {
+    width: 96px;
+    height: 96px;
+}
+.la-line-spin-fade-rotating.la-3x > div {
+    width: 6px;
+    height: 30px;
+    margin-top: -15px;
+    margin-left: -3px;
+}
+/*
+* Animations
+*/
+@-webkit-keyframes ball-spin-fade-rotating-rotate {
+    100% {
+        -webkit-transform: rotate(360deg);
+                transform: rotate(360deg);
+    }
+}
+@-moz-keyframes ball-spin-fade-rotating-rotate {
+    100% {
+        -moz-transform: rotate(360deg);
+            transform: rotate(360deg);
+    }
+}
+@-o-keyframes ball-spin-fade-rotating-rotate {
+    100% {
+        -o-transform: rotate(360deg);
+          transform: rotate(360deg);
+    }
+}
+@keyframes ball-spin-fade-rotating-rotate {
+    100% {
+        -webkit-transform: rotate(360deg);
+          -moz-transform: rotate(360deg);
+            -o-transform: rotate(360deg);
+                transform: rotate(360deg);
+    }
+}
+@-webkit-keyframes line-spin-fade-rotating {
+    50% {
+        opacity: .2;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+@-moz-keyframes line-spin-fade-rotating {
+    50% {
+        opacity: .2;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+@-o-keyframes line-spin-fade-rotating {
+    50% {
+        opacity: .2;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+@keyframes line-spin-fade-rotating {
+    50% {
+        opacity: .2;
+    }
+    100% {
+        opacity: 1;
+    }
+}

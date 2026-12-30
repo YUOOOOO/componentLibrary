@@ -1,0 +1,56 @@
+html, body, #app { height: 100%; margin: 0; }
+body { font-family: "Microsoft YaHei", sans-serif; }
+
+/* 示例弹窗和筛选层挂载到 body，需独立于文档容器约束宽度。 */
+@media (max-width: 800px) {
+  .cc-dialog-wrap .project-dialog-modal:not(.is-fullscreen),
+  .cc-dialog-wrap .project-dialog-modal:not(.is-fullscreen) .cc-dialog-body,
+  .cc-dialog-wrap.project-dialog .cc-dialog-modal:not(.is-fullscreen),
+  .cc-dialog-wrap.project-dialog .cc-dialog-body {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: calc(100vw - 40px);
+  }
+  .cc-dialog-wrap.project-dialog .cc-dialog-body {
+    overflow-x: auto;
+  }
+  .upload-files-dialog .dialog-box-table .dialog-file {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .el-popover.filter-popover-group {
+    box-sizing: border-box;
+    max-width: calc(100vw - 40px);
+  }
+  .filter-popover-group .filter-form .el-form-item__content { min-width: 0; }
+  .filter-popover-group .filter-form .el-date-editor { max-width: 100%; }
+  .filter-popover-group .filter-form .filter-form-cols {
+    flex-wrap: wrap;
+    min-width: 0 !important;
+  }
+  .filter-popover-group .filter-form .filter-form-cols > .filter-form-col { flex: 1 1 270px; }
+  .filter-popover-group .filter-warp .filter-form {
+    max-height: min(400px, 45vh);
+    overflow-y: auto;
+  }
+  .filter-popover-group .filter-btn-group {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .filter-popover-group .filter-btn-group .filter-scheme {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+@media (max-width: 600px) {
+  .filter-popover-group .filter-form .el-form-item .group-children { gap: 3px; }
+  .filter-popover-group .filter-btn-divider { display: none; }
+  .filter-popover-group .filter-form .el-form-item > .el-form-item__label {
+    width: 88px !important;
+  }
+  .filter-popover-group .el-radio-group .el-radio { margin-right: 8px; }
+  .filter-popover-group .filter-form .el-form-item__content .el-radio__label { padding-left: 3px; }
+}
